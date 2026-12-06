@@ -179,6 +179,15 @@ function initBookAndInnerTransition(scrollReveal) {
       window.requestAnimationFrame(() => {
         innerInvitation.classList.add("is-visible");
         window.scrollTo({ top: 0, behavior: "auto" });
+        // Ensure couple portraits and venue/gallery slots begin loading promptly
+        innerInvitation.querySelectorAll("img.slot-image").forEach((img) => {
+          if (img.loading === "lazy") {
+            const rect = img.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 1.5) {
+              img.loading = "eager";
+            }
+          }
+        });
         scrollReveal.refresh();
       });
     }, swapDelay);
@@ -442,7 +451,8 @@ function initVenueActions(showToast) {
 
 /**
  * Reliably swaps placeholder keepsakes to real photographs when available,
- * and powers the upgraded Lightbox (Prev/Next, Keyboard, Swipe, Focus Restore).
+ * detects natural image orientations for responsive framing, and powers
+ * the upgraded Lightbox (Prev/Next, Keyboard, Swipe, Focus Restore).
  */
 function initPhotoSlotsAndLightbox() {
   const slots = document.querySelectorAll("[data-photo-slot]");
@@ -450,6 +460,7 @@ function initPhotoSlotsAndLightbox() {
   const lightbox = document.getElementById("photoLightbox");
   const lightboxStage = document.getElementById("lightboxStage");
   const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxLoading = document.getElementById("lightboxLoading");
   const lightboxKeepsake = document.getElementById("lightboxKeepsake");
   const lightboxKeepsakeTitle = document.getElementById("lightboxKeepsakeTitle");
   const lightboxCaption = document.getElementById("lightboxCaption");
@@ -458,18 +469,35 @@ function initPhotoSlotsAndLightbox() {
   const lightboxPrevBtn = document.getElementById("lightboxPrevBtn");
   const lightboxNextBtn = document.getElementById("lightboxNextBtn");
 
-  // Detect loaded images for both couple portraits and gallery cards
+  const syncOrientation = (slot, img) => {
+    const card = slot.closest(".gallery-card");
+    if (!card || !img.naturalWidth || !img.naturalHeight) return;
+
+    const ratio = img.naturalWidth / img.naturalHeight;
+    if (ratio >= 1.15) {
+      card.dataset.orientation = "landscape";
+    } else if (ratio <= 0.88) {
+      card.dataset.orientation = "portrait";
+    } else {
+      card.dataset.orientation = "square";
+    }
+  };
+
+  // Detect loaded images for couple portraits, venue map, and gallery cards
   slots.forEach((slot) => {
     const img = slot.querySelector(".slot-image");
     if (!img) return;
 
     const markLoaded = () => {
       if (img.naturalWidth > 0) {
+        img.dataset.loadFailed = "false";
         slot.classList.add("has-real-photo");
+        syncOrientation(slot, img);
       }
     };
 
     const markFallback = () => {
+      img.dataset.loadFailed = "true";
       slot.classList.remove("has-real-photo");
     };
 
@@ -491,44 +519,92 @@ function initPhotoSlotsAndLightbox() {
   let lastTriggerEl = null;
   let touchStartX = 0;
 
+  const showLightboxImage = (img) => {
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    lightboxImg.hidden = false;
+    if (lightboxLoading) lightboxLoading.hidden = true;
+    lightboxKeepsake.hidden = true;
+  };
+
+  const showLightboxFallback = (keepsakeTitle) => {
+    lightboxImg.hidden = true;
+    lightboxImg.removeAttribute("src");
+    if (lightboxLoading) lightboxLoading.hidden = true;
+    lightboxKeepsakeTitle.textContent = keepsakeTitle;
+    lightboxKeepsake.hidden = false;
+  };
+
   const renderLightboxSlide = (index) => {
     const total = triggers.length;
     activeIndex = (index + total) % total;
 
-    const trigger = triggers[activeIndex];
+    const slideIndex = activeIndex;
+    const trigger = triggers[slideIndex];
     const frame = trigger.querySelector(".gallery-frame");
     const img = trigger.querySelector(".slot-image");
     const keepsakeTitle = trigger.querySelector(".keepsake-title")?.textContent || "A Beautiful Memory";
     const caption = trigger.querySelector("figcaption")?.textContent || "";
 
-    const hasRealPhoto = frame?.classList.contains("has-real-photo") && img?.naturalWidth > 0;
+    lightboxCaption.textContent = caption;
+    lightboxCounter.textContent = `${slideIndex + 1} / ${total}`;
 
-    if (hasRealPhoto) {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightboxImg.hidden = false;
-      lightboxKeepsake.hidden = true;
-    } else {
-      lightboxImg.hidden = true;
-      lightboxImg.removeAttribute("src");
-      lightboxKeepsakeTitle.textContent = keepsakeTitle;
-      lightboxKeepsake.hidden = false;
+    if (!img || img.dataset.loadFailed === "true") {
+      showLightboxFallback(keepsakeTitle);
+      return;
     }
 
-    lightboxCaption.textContent = caption;
-    lightboxCounter.textContent = `${activeIndex + 1} / ${total}`;
+    if (img.complete && img.naturalWidth > 0) {
+      frame?.classList.add("has-real-photo");
+      showLightboxImage(img);
+      return;
+    }
+
+    if (img.complete && img.naturalWidth === 0) {
+      img.dataset.loadFailed = "true";
+      showLightboxFallback(keepsakeTitle);
+      return;
+    }
+
+    // Image is still loading (e.g. deferred lazy image): promote to eager and await completion
+    img.loading = "eager";
+    lightboxImg.hidden = true;
+    lightboxKeepsake.hidden = true;
+    if (lightboxLoading) {
+      lightboxLoading.hidden = false;
+    }
+
+    const onReady = () => {
+      if (lightbox.hidden || activeIndex !== slideIndex) return;
+      if (img.naturalWidth > 0) {
+        showLightboxImage(img);
+      } else {
+        showLightboxFallback(keepsakeTitle);
+      }
+    };
+
+    const onFail = () => {
+      if (lightbox.hidden || activeIndex !== slideIndex) return;
+      showLightboxFallback(keepsakeTitle);
+    };
+
+    img.addEventListener("load", onReady, { once: true });
+    img.addEventListener("error", onFail, { once: true });
   };
 
   const openLightbox = (index, triggerEl) => {
     lastTriggerEl = triggerEl || triggers[index];
     renderLightboxSlide(index);
     lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
     lightboxCloseBtn?.focus();
   };
 
   const closeLightbox = () => {
     lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
     lightboxImg.removeAttribute("src");
+    if (lightboxLoading) lightboxLoading.hidden = true;
     if (lastTriggerEl) {
       lastTriggerEl.focus({ preventScroll: true });
       lastTriggerEl = null;

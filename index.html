@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | Akshay &amp; Vaishnavi Kahlorkar</title>
+  <title>Wedding Invitation | Akshay &amp; Vaishnavi Khalorkar</title>
 
   <!-- Google Fonts: Elegant Devanagari (for exact invocations) & Royal English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="Wedding-Card/css/style.css" />
 </head>
 <body class="view-cover">
   <!-- Ambient Gold Dust Particle Canvas -->
@@ -51,7 +51,7 @@
 
   <!-- Hidden Audio Element (Owner: place audio file at Wedding-Card/assets/audio/wedding-music.mp3) -->
   <audio id="bgMusic" loop preload="none">
-    <source src="assets/audio/wedding-music.mp3" type="audio/mpeg" />
+    <source src="Wedding-Card/assets/audio/wedding-music.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- ======================================================================
@@ -89,7 +89,7 @@
                 </svg>
 
                 <div class="book-invocation-mini" lang="mr">
-                  <p>।। श्री गणेशाय मनः ॥</p>
+                  <p>।। श्री गणेशाय नमः ॥</p>
                   <p>।। श्री गजानन महाराज प्रसन ।।</p>
                   <p>।। ॐ लहरीनाथाय नमः ॥</p>
                 </div>
@@ -234,7 +234,7 @@
                         </linearGradient>
                       </defs>
                     </svg>
-                    <span class="emblem-caption" lang="mr">।। श्री गणेशाय मनः ॥</span>
+                    <span class="emblem-caption" lang="mr">।। श्री गणेशाय नमः ॥</span>
                   </div>
 
                   <!-- English Wedding Title -->
@@ -249,7 +249,7 @@
                       <span class="couple-cover-name">Akshay</span>
                       <span class="couple-cover-divider" aria-hidden="true">✦ &amp; ✦</span>
                       <span class="couple-cover-name">Vaishnavi</span>
-                      <span class="couple-cover-surname">Kahlorkar &amp; Pachghare</span>
+                      <span class="couple-cover-surname">Khalorkar &amp; Pachghare</span>
                     </div>
                   </div>
 
@@ -390,7 +390,7 @@
 
             <!-- Exact Religious Invocations (Unmodified) -->
             <div class="invocation-lines stagger-item" style="--stagger: 2;" lang="mr">
-              <p class="invocation-line">।। श्री गणेशाय मनः ॥</p>
+              <p class="invocation-line">।। श्री गणेशाय नमः ॥</p>
               <p class="invocation-line">।। श्री गजानन महाराज प्रसन ।।</p>
               <p class="invocation-line">।। ॐ लहरीनाथाय नमः ॥</p>
             </div>
@@ -457,12 +457,17 @@
           <article class="family-card groom-card reveal-on-scroll reveal-curtain stagger-item" style="--stagger: 0;">
             <div class="family-card-inner">
               <span class="role-badge">The Groom</span>
-              <!-- Owner: place groom photo at Wedding-Card/assets/images/groom-portrait.jpg -->
+              <!-- Groom Portrait -->
               <div class="portrait-placeholder" data-photo-slot="groom">
                 <img
-                  src="assets/images/groom-portrait.jpg"
+                  src="Wedding-Card/assets/util/Groom.webp"
                   alt="Portrait of Groom Akshay Pachghare"
                   class="slot-image"
+                  width="6336"
+                  height="9504"
+                  loading="eager"
+                  decoding="async"
+                  style="--img-pos: 50% 22%;"
                 />
                 <div class="slot-fallback">
                   <svg class="crest-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -490,12 +495,17 @@
           <article class="family-card bride-card reveal-on-scroll reveal-curtain stagger-item" style="--stagger: 2;">
             <div class="family-card-inner">
               <span class="role-badge">The Bride</span>
-              <!-- Owner: place bride photo at Wedding-Card/assets/images/bride-portrait.jpg -->
+              <!-- Bride Portrait -->
               <div class="portrait-placeholder" data-photo-slot="bride">
                 <img
-                  src="assets/images/bride-portrait.jpg"
-                  alt="Portrait of Bride Vaishnavi Kahlorkar"
+                  src="Wedding-Card/assets/util/Bride.webp"
+                  alt="Portrait of Bride Vaishnavi Khalorkar"
                   class="slot-image"
+                  width="6336"
+                  height="9504"
+                  loading="eager"
+                  decoding="async"
+                  style="--img-pos: 50% 26%;"
                 />
                 <div class="slot-fallback">
                   <svg class="crest-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -503,12 +513,12 @@
                     <circle cx="32" cy="32" r="22" stroke="#C89D46" stroke-width="0.9" stroke-opacity="0.6" />
                     <text x="32" y="39" text-anchor="middle" fill="#4E0C1D" font-family="Cinzel, serif" font-size="20" font-weight="600">V</text>
                   </svg>
-                  <span class="slot-hint">Vaishnavi Kahlorkar</span>
+                  <span class="slot-hint">Vaishnavi Khalorkar</span>
                 </div>
               </div>
               <h3 class="person-name">Vaishnavi</h3>
               <p class="lineage-label">Daughter of</p>
-              <p class="lineage-names">Smt. Vidhya and Late Shri. Chandrashekar Vasudevrao Kahlorkar</p>
+              <p class="lineage-names">Smt. Vidhya and Late Shri. Chandrashekar Vasudevrao Khalorkar</p>
             </div>
           </article>
         </div>
@@ -746,7 +756,7 @@
                 </div>
               </div>
 
-              <!-- Right: Stylized Interactive Map Preview Card -->
+              <!-- Right: Venue Map Preview Card -->
               <div class="venue-map-col stagger-item" style="--stagger: 3;">
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Raj+Palace+Opposite+Silver+Star+Shegaon+Rahatgaon+Road+Amravati"
@@ -755,26 +765,37 @@
                   class="venue-map-preview"
                   aria-label="Open Raj Palace, Opposite Silver Star, Shegaon–Rahatgaon Road, Amravati in Google Maps"
                 >
-                  <!-- Architectural Map Grid & Route Graphic (SVG) -->
-                  <svg class="map-art-svg" viewBox="0 0 400 280" fill="none" aria-hidden="true">
-                    <rect width="400" height="280" fill="#2A050E" />
-                    <!-- Subtle Grid Lines -->
-                    <path d="M0 60H400M0 120H400M0 180H400M0 240H400" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
-                    <path d="M80 0V280M160 0V280M240 0V280M320 0V280" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
-                    <!-- Shegaon-Rahatgaon Road Corridor -->
-                    <path d="M24 220C110 190 215 135 376 72" stroke="rgba(231,200,120,0.45)" stroke-width="10" stroke-linecap="round" />
-                    <path d="M24 220C110 190 215 135 376 72" stroke="#F6E2A5" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round" />
-                    <!-- Silver Star Landmark Marker -->
-                    <rect x="135" y="176" width="84" height="24" rx="12" fill="rgba(50,6,17,0.9)" stroke="rgba(231,200,120,0.45)" />
-                    <text x="177" y="192" text-anchor="middle" fill="#F6E2A5" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Opposite Silver Star</text>
-                    <!-- Raj Palace Destination Pin -->
-                    <circle cx="235" cy="118" r="28" fill="rgba(200,157,70,0.18)" />
-                    <circle cx="235" cy="118" r="18" fill="rgba(200,157,70,0.28)" />
-                    <path d="M235 86C224.5 86 216 94.5 216 105C216 119 235 136 235 136C235 136 254 119 254 105C254 94.5 245.5 86 235 86Z" fill="#E7C878" stroke="#320611" stroke-width="2" />
-                    <circle cx="235" cy="105" r="6" fill="#320611" />
-                    <!-- Road Label -->
-                    <text x="200" y="254" text-anchor="middle" fill="rgba(251,246,235,0.75)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" letter-spacing="1.2">SHEGAON–RAHATGAON ROAD, AMRAVATI</text>
-                  </svg>
+                  <div class="venue-map-media" data-photo-slot="venue-map">
+                    <img
+                      src="Wedding-Card/assets/util/map.png"
+                      alt="Location map showing Raj Palace opposite Silver Star on Shegaon–Rahatgaon Road, Amravati"
+                      class="slot-image venue-map-image"
+                      width="1956"
+                      height="1286"
+                      loading="lazy"
+                      decoding="async"
+                      style="--img-pos: 48% 45%;"
+                    />
+                    <span class="map-pin-chip" aria-hidden="true">Raj Palace • Amravati</span>
+
+                    <!-- Architectural Map Grid & Route Graphic (Fallback if map image fails) -->
+                    <div class="slot-fallback venue-map-fallback">
+                      <svg class="map-art-svg" viewBox="0 0 400 280" fill="none" aria-hidden="true">
+                        <rect width="400" height="280" fill="#2A050E" />
+                        <path d="M0 60H400M0 120H400M0 180H400M0 240H400" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
+                        <path d="M80 0V280M160 0V280M240 0V280M320 0V280" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
+                        <path d="M24 220C110 190 215 135 376 72" stroke="rgba(231,200,120,0.45)" stroke-width="10" stroke-linecap="round" />
+                        <path d="M24 220C110 190 215 135 376 72" stroke="#F6E2A5" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round" />
+                        <rect x="135" y="176" width="84" height="24" rx="12" fill="rgba(50,6,17,0.9)" stroke="rgba(231,200,120,0.45)" />
+                        <text x="177" y="192" text-anchor="middle" fill="#F6E2A5" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Opposite Silver Star</text>
+                        <circle cx="235" cy="118" r="28" fill="rgba(200,157,70,0.18)" />
+                        <circle cx="235" cy="118" r="18" fill="rgba(200,157,70,0.28)" />
+                        <path d="M235 86C224.5 86 216 94.5 216 105C216 119 235 136 235 136C235 136 254 119 254 105C254 94.5 245.5 86 235 86Z" fill="#E7C878" stroke="#320611" stroke-width="2" />
+                        <circle cx="235" cy="105" r="6" fill="#320611" />
+                        <text x="200" y="254" text-anchor="middle" fill="rgba(251,246,235,0.75)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" letter-spacing="1.2">SHEGAON–RAHATGAON ROAD, AMRAVATI</text>
+                      </svg>
+                    </div>
+                  </div>
 
                   <div class="map-preview-overlay">
                     <span class="map-preview-title">Raj Palace, Amravati</span>
@@ -811,12 +832,21 @@
           </p>
         </div>
 
-        <!-- Owner: drop matching .jpg files into Wedding-Card/assets/images/ -->
+        <!-- Gallery Photos linked from Wedding-Card/assets/ -->
         <div class="gallery-grid" data-reveal-group>
-          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 0;">
+          <figure class="gallery-card reveal-on-scroll stagger-item" data-orientation="portrait" style="--stagger: 0;">
             <button type="button" class="gallery-trigger" data-gallery-index="0" aria-label="View Akshay and Vaishnavi Couple Portrait">
               <div class="gallery-frame" data-photo-slot="gallery-1">
-                <img src="assets/images/couple-portrait.jpg" alt="Akshay and Vaishnavi couple portrait" class="slot-image" />
+                <img
+                  src="Wedding-Card/assets/PreWedding/PreWedding3.webp"
+                  alt="Akshay and Vaishnavi couple portrait"
+                  class="slot-image"
+                  width="4160"
+                  height="6240"
+                  loading="lazy"
+                  decoding="async"
+                  style="--img-pos: 50% 20%;"
+                />
                 <div class="slot-fallback">
                   <span class="keepsake-crest" aria-hidden="true">✦</span>
                   <span class="keepsake-title">A Beautiful Memory</span>
@@ -827,10 +857,19 @@
             </button>
           </figure>
 
-          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 1;">
+          <figure class="gallery-card reveal-on-scroll stagger-item" data-orientation="portrait" style="--stagger: 1;">
             <button type="button" class="gallery-trigger" data-gallery-index="1" aria-label="View Engagement Celebration">
               <div class="gallery-frame" data-photo-slot="gallery-2">
-                <img src="assets/images/engagement-moment.jpg" alt="Engagement celebration moment" class="slot-image" />
+                <img
+                  src="Wedding-Card/assets/Engagement/Engagement1.webp"
+                  alt="Engagement celebration moment"
+                  class="slot-image"
+                  width="6336"
+                  height="9504"
+                  loading="lazy"
+                  decoding="async"
+                  style="--img-pos: 50% 45%;"
+                />
                 <div class="slot-fallback">
                   <span class="keepsake-crest" aria-hidden="true">✦</span>
                   <span class="keepsake-title">Captured Moments</span>
@@ -841,38 +880,19 @@
             </button>
           </figure>
 
-          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 2;">
-            <button type="button" class="gallery-trigger" data-gallery-index="2" aria-label="View Pachghare Family Photograph">
+          <figure class="gallery-card reveal-on-scroll stagger-item" data-orientation="portrait" style="--stagger: 2;">
+            <button type="button" class="gallery-trigger" data-gallery-index="2" aria-label="View Pre-Wedding Memories I">
               <div class="gallery-frame" data-photo-slot="gallery-3">
-                <img src="assets/images/groom-family.jpg" alt="Pachghare family photograph" class="slot-image" />
-                <div class="slot-fallback">
-                  <span class="keepsake-crest" aria-hidden="true">✦</span>
-                  <span class="keepsake-title">Our Special Memories</span>
-                  <span class="keepsake-sub">Family Keepsake</span>
-                </div>
-              </div>
-              <figcaption class="gallery-caption">Pachghare Family</figcaption>
-            </button>
-          </figure>
-
-          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 3;">
-            <button type="button" class="gallery-trigger" data-gallery-index="3" aria-label="View Kahlorkar Family Photograph">
-              <div class="gallery-frame" data-photo-slot="gallery-4">
-                <img src="assets/images/bride-family.jpg" alt="Kahlorkar family photograph" class="slot-image" />
-                <div class="slot-fallback">
-                  <span class="keepsake-crest" aria-hidden="true">✦</span>
-                  <span class="keepsake-title">Our Special Memories</span>
-                  <span class="keepsake-sub">Family Keepsake</span>
-                </div>
-              </div>
-              <figcaption class="gallery-caption">Kahlorkar Family</figcaption>
-            </button>
-          </figure>
-
-          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 4;">
-            <button type="button" class="gallery-trigger" data-gallery-index="4" aria-label="View Pre-Wedding Memories I">
-              <div class="gallery-frame" data-photo-slot="gallery-5">
-                <img src="assets/images/prewedding-1.jpg" alt="Pre-wedding memory 1" class="slot-image" />
+                <img
+                  src="Wedding-Card/assets/PreWedding/PreWedding1.webp"
+                  alt="Akshay and Vaishnavi pre-wedding walk"
+                  class="slot-image"
+                  width="4160"
+                  height="6240"
+                  loading="lazy"
+                  decoding="async"
+                  style="--img-pos: 50% 75%;"
+                />
                 <div class="slot-fallback">
                   <span class="keepsake-crest" aria-hidden="true">✦</span>
                   <span class="keepsake-title">Captured Moments</span>
@@ -883,10 +903,19 @@
             </button>
           </figure>
 
-          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 5;">
-            <button type="button" class="gallery-trigger" data-gallery-index="5" aria-label="View Pre-Wedding Memories II">
-              <div class="gallery-frame" data-photo-slot="gallery-6">
-                <img src="assets/images/prewedding-2.jpg" alt="Pre-wedding memory 2" class="slot-image" />
+          <figure class="gallery-card reveal-on-scroll stagger-item" data-orientation="portrait" style="--stagger: 3;">
+            <button type="button" class="gallery-trigger" data-gallery-index="3" aria-label="View Pre-Wedding Memories II">
+              <div class="gallery-frame" data-photo-slot="gallery-4">
+                <img
+                  src="Wedding-Card/assets/PreWedding/PreWedding2.webp"
+                  alt="Akshay and Vaishnavi pre-wedding portrait"
+                  class="slot-image"
+                  width="4160"
+                  height="6240"
+                  loading="lazy"
+                  decoding="async"
+                  style="--img-pos: 50% 25%;"
+                />
                 <div class="slot-fallback">
                   <span class="keepsake-crest" aria-hidden="true">✦</span>
                   <span class="keepsake-title">A Beautiful Memory</span>
@@ -894,6 +923,52 @@
                 </div>
               </div>
               <figcaption class="gallery-caption">Pre-Wedding Memories II</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal-on-scroll stagger-item" data-orientation="landscape" style="--stagger: 4;">
+            <button type="button" class="gallery-trigger" data-gallery-index="4" aria-label="View Pachghare Family Photograph">
+              <div class="gallery-frame" data-photo-slot="gallery-5">
+                <img
+                  src="Wedding-Card/assets/PachghareFamily/PachghareFamily.webp"
+                  alt="Pachghare family photograph"
+                  class="slot-image"
+                  width="9504"
+                  height="6336"
+                  loading="lazy"
+                  decoding="async"
+                  style="--img-pos: 50% 25%;"
+                />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">Our Special Memories</span>
+                  <span class="keepsake-sub">Family Keepsake</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Pachghare Family</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal-on-scroll stagger-item" data-orientation="landscape" style="--stagger: 5;">
+            <button type="button" class="gallery-trigger" data-gallery-index="5" aria-label="View Khalorkar Family Photograph">
+              <div class="gallery-frame" data-photo-slot="gallery-6">
+                <img
+                  src="Wedding-Card/assets/KhalorkarFamily/KhalorkarFamily.webp"
+                  alt="Khalorkar family photograph"
+                  class="slot-image"
+                  width="9504"
+                  height="6336"
+                  loading="lazy"
+                  decoding="async"
+                  style="--img-pos: 50% 25%;"
+                />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">Our Special Memories</span>
+                  <span class="keepsake-sub">Family Keepsake</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Khalorkar Family</figcaption>
             </button>
           </figure>
         </div>
@@ -949,7 +1024,11 @@
       </button>
 
       <div class="lightbox-content-box">
-        <img id="lightboxImg" src="" alt="" class="lightbox-img" hidden />
+        <img id="lightboxImg" src="" alt="" class="lightbox-img" decoding="async" hidden />
+        <div id="lightboxLoading" class="lightbox-loading" hidden>
+          <span class="keepsake-crest" aria-hidden="true">✦</span>
+          <p class="lightbox-keepsake-note">Loading photograph…</p>
+        </div>
         <div id="lightboxKeepsake" class="lightbox-keepsake" hidden>
           <span class="keepsake-crest" aria-hidden="true">✦</span>
           <p class="lightbox-keepsake-title" id="lightboxKeepsakeTitle"></p>
@@ -968,6 +1047,6 @@
     </div>
   </div>
 
-  <script src="js/main.js" defer></script>
+  <script src="Wedding-Card/js/main.js" defer></script>
 </body>
 </html>

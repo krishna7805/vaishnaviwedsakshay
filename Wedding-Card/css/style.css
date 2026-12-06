@@ -59,6 +59,10 @@ body.view-cover {
   justify-content: space-between;
 }
 
+body.lightbox-open {
+  overflow: hidden;
+}
+
 .container {
   width: 100%;
   max-width: 1080px;
@@ -1151,7 +1155,7 @@ body.view-cover {
 
 .invocation-line {
   font-family: var(--font-marathi);
-  font-size: clamp(1rem, 2.3vw, 1.24rem);
+  font-size: clamp(0.9rem, 2.3vw, 1.24rem);
   font-weight: 600;
   color: var(--burgundy-velvet);
   letter-spacing: 0.02em;
@@ -1161,14 +1165,14 @@ body.view-cover {
   max-width: 560px;
   margin: 0 auto 1rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 2.2vw, 1.26rem);
+  font-size: clamp(1.04rem, 2.2vw, 1.26rem);
   font-style: italic;
   color: var(--ink-muted);
 }
 
 .hero-couple-names {
   font-family: var(--font-serif);
-  font-size: clamp(2.45rem, 6.5vw, 4.25rem);
+  font-size: clamp(2.1rem, 6.5vw, 4.25rem);
   font-weight: 700;
   line-height: 1.08;
   color: var(--burgundy-velvet);
@@ -1176,7 +1180,7 @@ body.view-cover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem 0.9rem;
+  gap: 0.45rem 0.9rem;
   margin-bottom: 1.35rem;
 }
 
@@ -1334,8 +1338,8 @@ body.view-cover {
 
 .portrait-placeholder {
   position: relative;
-  width: 146px;
-  height: 146px;
+  width: clamp(146px, 18vw, 174px);
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid var(--gold-antique);
@@ -1352,6 +1356,7 @@ body.view-cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--img-pos, center);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s ease;
@@ -1838,18 +1843,64 @@ body.view-cover {
   outline: none;
 }
 
+.venue-map-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1956 / 1286;
+  min-height: 220px;
+  flex: 1;
+  overflow: hidden;
+  background: #2a050e;
+}
+
+.venue-map-image {
+  object-fit: cover;
+  object-position: var(--img-pos, 48% 45%);
+  transition: opacity 0.45s ease, transform 0.45s var(--reveal-ease);
+}
+
+.venue-map-preview:hover .venue-map-image,
+.venue-map-preview:focus-visible .venue-map-image {
+  transform: scale(1.025);
+}
+
+.map-pin-chip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(44, 6, 16, 0.88);
+  border: 1px solid rgba(231, 200, 120, 0.55);
+  color: var(--gold-light);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+.venue-map-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
 .map-art-svg {
   width: 100%;
-  height: auto;
-  flex: 1;
+  height: 100%;
   display: block;
 }
 
 .map-preview-overlay {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.4rem 0.75rem;
   padding: 0.85rem 1.1rem;
   background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy-velvet));
   border-top: 1px solid rgba(231, 200, 120, 0.42);
@@ -1869,15 +1920,19 @@ body.view-cover {
 }
 
 /* ==========================================================================
-   SECTION 6: PHOTO GALLERY (Keepsake Frames & Interactive Triggers)
+   SECTION 6: PHOTO GALLERY (Orientation-Aware Frames & Interactive Triggers)
    ========================================================================== */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.35rem;
+  align-items: stretch;
 }
 
 .gallery-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
   border-radius: 16px;
   overflow: hidden;
   background: rgba(251, 246, 235, 0.06);
@@ -1886,14 +1941,24 @@ body.view-cover {
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
+.gallery-card[data-orientation="portrait"] {
+  grid-column: span 3;
+}
+
+.gallery-card[data-orientation="landscape"] {
+  grid-column: span 6;
+}
+
 .gallery-card:hover {
   transform: translateY(-4px);
   border-color: var(--gold-light);
 }
 
 .gallery-trigger {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  height: 100%;
   border: none;
   background: transparent;
   padding: 0;
@@ -1909,6 +1974,7 @@ body.view-cover {
 
 .gallery-frame {
   position: relative;
+  width: 100%;
   aspect-ratio: 4 / 3;
   background:
     radial-gradient(circle at center, rgba(126, 26, 52, 0.45), rgba(28, 3, 10, 0.94));
@@ -1918,6 +1984,18 @@ body.view-cover {
   padding: 10px;
 }
 
+.gallery-card[data-orientation="portrait"] .gallery-frame {
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-card[data-orientation="landscape"] .gallery-frame {
+  aspect-ratio: 3 / 2;
+}
+
+.gallery-card[data-orientation="square"] .gallery-frame {
+  aspect-ratio: 1 / 1;
+}
+
 .gallery-frame::after {
   content: "";
   position: absolute;
@@ -1925,6 +2003,14 @@ body.view-cover {
   border: 1px solid rgba(231, 200, 120, 0.38);
   border-radius: 8px;
   pointer-events: none;
+}
+
+.gallery-frame .slot-image {
+  transition: opacity 0.45s ease, transform 0.45s var(--reveal-ease);
+}
+
+.gallery-card:hover .gallery-frame .slot-image {
+  transform: scale(1.03);
 }
 
 .keepsake-crest {
@@ -1948,13 +2034,17 @@ body.view-cover {
 }
 
 .gallery-caption {
-  padding: 0.85rem 1rem;
+  padding: 0.85rem 0.9rem;
   font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 600;
   text-align: center;
   color: var(--gold-light);
   background: rgba(34, 4, 12, 0.82);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ==========================================================================
@@ -2069,21 +2159,42 @@ body.view-cover {
 
 .lightbox-content-box {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 240px;
+  min-height: 200px;
 }
 
 .lightbox-img {
-  max-width: min(76vw, 840px);
+  max-width: 100%;
   max-height: 70vh;
+  max-height: 70dvh;
+  width: auto;
+  height: auto;
   border-radius: 12px;
   border: 1px solid rgba(231, 200, 120, 0.55);
   object-fit: contain;
 }
 
 .lightbox-img[hidden] {
+  display: none;
+}
+
+.lightbox-loading {
+  padding: 2.25rem 1.5rem;
+  border-radius: 14px;
+  background: radial-gradient(circle at center, rgba(107, 21, 43, 0.6), rgba(32, 4, 11, 0.92));
+  border: 1px solid rgba(231, 200, 120, 0.45);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lightbox-loading[hidden] {
   display: none;
 }
 
@@ -2234,8 +2345,16 @@ body.view-cover {
     grid-template-columns: 1fr;
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .gallery-card,
+  .gallery-card[data-orientation="portrait"],
+  .gallery-card[data-orientation="landscape"] {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-card[data-orientation="landscape"] {
+    grid-column: span 12;
   }
 }
 
@@ -2248,9 +2367,25 @@ body.view-cover {
     display: inline;
   }
 
+  .hero-date-ribbon {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.72rem 1.15rem;
+    border-radius: 16px;
+    font-size: 0.86rem;
+  }
+
+  .ribbon-sep {
+    display: none;
+  }
+
   .countdown-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
+  }
+
+  .lightbox-stage {
+    gap: 0.5rem;
   }
 
   .lightbox-nav {
@@ -2258,39 +2393,55 @@ body.view-cover {
     height: 36px;
     font-size: 0.95rem;
   }
-
-  .lightbox-img {
-    max-width: 72vw;
-  }
 }
 
-/* Normal Smartphones (376px–430px) */
-@media (max-width: 430px) {
+/* Normal Smartphones (376px–460px) */
+@media (max-width: 460px) {
   .cover-top-bar {
     padding: 0.75rem 0.9rem 0.2rem;
   }
 
   .sticky-header-inner {
-    padding: 0.6rem 0.85rem;
+    padding: 0.55rem 0.75rem;
+    gap: 0.45rem;
   }
 
   .nav-brand {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-utility-actions {
+    gap: 0.35rem;
   }
 
   .replay-cover-btn {
-    font-size: 0.64rem;
-    padding: 0.36rem 0.68rem;
+    font-size: 0.62rem;
+    padding: 0.34rem 0.62rem;
   }
 
   .music-control {
-    font-size: 0.68rem;
-    padding: 0.38rem 0.72rem;
+    font-size: 0.66rem;
+    padding: 0.36rem 0.65rem;
+  }
+
+  /* Keep sticky header on a single clean row even when Music: Playing */
+  .music-control--compact {
+    gap: 0.35rem;
+    padding: 0.34rem 0.56rem;
+  }
+
+  .nav-menu-toggle {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
   }
 
   .wedding-book {
     width: min(88vw, 355px);
-    height: clamp(465px, 71vh, 535px);
+    height: clamp(450px, 71dvh, 535px);
   }
 
   .corner-ornament {
@@ -2308,15 +2459,32 @@ body.view-cover {
   }
 
   .gallery-grid {
-    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .gallery-card,
+  .gallery-card[data-orientation="portrait"],
+  .gallery-card[data-orientation="landscape"] {
+    grid-column: 1 / -1;
   }
 }
 
 /* Small Smartphones (320px–375px) */
 @media (max-width: 375px) {
+  .cover-top-bar {
+    padding: 0.65rem 0.7rem 0.2rem;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .stage-pill {
+    padding: 0.36rem 0.68rem;
+    font-size: 0.66rem;
+  }
+
   .wedding-book {
     width: min(90vw, 312px);
-    height: clamp(435px, 70vh, 490px);
+    height: clamp(420px, 68dvh, 490px);
   }
 
   .cover-front {
@@ -2350,11 +2518,30 @@ body.view-cover {
   }
 
   .nav-brand {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
   }
 
   .replay-cover-btn {
-    padding: 0.34rem 0.58rem;
+    font-size: 0.58rem;
+    padding: 0.32rem 0.5rem;
+  }
+
+  .music-control--compact {
+    font-size: 0.6rem;
+    min-width: 34px;
+    height: 32px;
+    padding: 0 0.55rem;
+    justify-content: center;
+  }
+
+  .music-control--compact .music-label {
+    display: none;
+  }
+
+  .hero-cta-row > *,
+  .venue-actions > *,
+  .closing-actions > * {
+    width: 100%;
   }
 }
 
@@ -2365,12 +2552,12 @@ body.view-cover {
   }
 
   .invitation-stage {
-    padding: 0.5rem 1rem 1.25rem;
+    padding: 0.35rem 1rem 1rem;
   }
 
   .wedding-book {
-    width: min(56vw, 295px);
-    height: 375px;
+    width: min(44vw, 280px);
+    height: clamp(325px, 76dvh, 370px);
   }
 
   .cover-front {
@@ -2378,21 +2565,21 @@ body.view-cover {
   }
 
   .gold-frame-inner {
-    padding: 0.65rem 0.7rem;
+    padding: 0.55rem 0.65rem;
   }
 
   .corner-ornament {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .ganesh-emblem {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
 
   .emblem-caption {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
   }
 
   .cover-royal-tag {
@@ -2400,28 +2587,84 @@ body.view-cover {
   }
 
   .couple-medallion {
-    max-width: 210px;
+    max-width: 200px;
   }
 
   .medallion-ring {
-    padding: 0.45rem 0.5rem;
+    padding: 0.4rem 0.45rem;
   }
 
   .couple-cover-name {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 
   .tap-seal-btn {
-    min-height: 36px;
-    padding: 0.45rem 1.2rem;
+    min-height: 34px;
+    padding: 0.4rem 1.15rem;
+  }
+
+  .ivory-page {
+    padding: 9px;
   }
 
   .ivory-border-inner {
-    padding: 0.65rem 0.75rem;
+    padding: 0.55rem 0.65rem;
+    overflow-y: auto;
+    gap: 0.25rem;
   }
 
   .lotus-divider {
-    width: 115px;
+    width: 105px;
+  }
+
+  .book-invocation-mini {
+    font-size: 0.64rem;
+    line-height: 1.35;
+  }
+
+  .inner-heading {
+    font-size: 0.92rem;
+  }
+
+  .couple-name {
+    font-size: 1.25rem;
+  }
+
+  .couple-ampersand {
+    font-size: 0.95rem;
+  }
+
+  .inner-date-slot {
+    font-size: 0.66rem;
+    padding: 0.22rem 0.5rem;
+  }
+
+  .book-open-actions {
+    gap: 0.3rem;
+  }
+
+  .enter-invitation-btn {
+    min-height: 34px;
+    padding: 0.42rem 1.05rem;
+    font-size: 0.68rem;
+  }
+
+  .close-book-btn {
+    min-height: 30px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.64rem;
+  }
+
+  .lightbox-modal {
+    padding: 2.75rem 0.75rem 1rem;
+  }
+
+  .lightbox-content-box {
+    min-height: 0;
+  }
+
+  .lightbox-img {
+    max-height: 62dvh;
   }
 }
 
