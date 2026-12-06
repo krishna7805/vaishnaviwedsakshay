@@ -519,15 +519,52 @@ function initPhotoSlotsAndLightbox() {
   let lastTriggerEl = null;
   let touchStartX = 0;
 
-  const showLightboxImage = (img) => {
-    lightboxImg.src = img.currentSrc || img.src;
+  const showLightboxImage = (img, slideIndex, keepsakeTitle) => {
+    const preferredSrc = img.dataset.lightboxSrc || img.currentSrc || img.src;
+    const fallbackSrc = img.currentSrc || img.src;
+
     lightboxImg.alt = img.alt;
+
+    // If the lightbox points to a higher-res variant that isn't loaded yet, show loading state safely
+    const needsLoad = lightboxImg.getAttribute("src") !== preferredSrc;
+    if (needsLoad) {
+      lightboxImg.hidden = true;
+      lightboxKeepsake.hidden = true;
+      if (lightboxLoading) lightboxLoading.hidden = false;
+
+      lightboxImg.onload = () => {
+        if (lightbox.hidden || activeIndex !== slideIndex) return;
+        if (lightboxLoading) lightboxLoading.hidden = true;
+        lightboxKeepsake.hidden = true;
+        lightboxImg.hidden = false;
+      };
+
+      lightboxImg.onerror = () => {
+        if (lightbox.hidden || activeIndex !== slideIndex) return;
+        if (preferredSrc !== fallbackSrc && fallbackSrc) {
+          lightboxImg.src = fallbackSrc;
+          return;
+        }
+        showLightboxFallback(keepsakeTitle);
+      };
+
+      lightboxImg.src = preferredSrc;
+      if (lightboxImg.complete && lightboxImg.naturalWidth > 0) {
+        if (lightboxLoading) lightboxLoading.hidden = true;
+        lightboxKeepsake.hidden = true;
+        lightboxImg.hidden = false;
+      }
+      return;
+    }
+
     lightboxImg.hidden = false;
     if (lightboxLoading) lightboxLoading.hidden = true;
     lightboxKeepsake.hidden = true;
   };
 
   const showLightboxFallback = (keepsakeTitle) => {
+    lightboxImg.onload = null;
+    lightboxImg.onerror = null;
     lightboxImg.hidden = true;
     lightboxImg.removeAttribute("src");
     if (lightboxLoading) lightboxLoading.hidden = true;
@@ -556,7 +593,7 @@ function initPhotoSlotsAndLightbox() {
 
     if (img.complete && img.naturalWidth > 0) {
       frame?.classList.add("has-real-photo");
-      showLightboxImage(img);
+      showLightboxImage(img, slideIndex, keepsakeTitle);
       return;
     }
 
@@ -577,7 +614,7 @@ function initPhotoSlotsAndLightbox() {
     const onReady = () => {
       if (lightbox.hidden || activeIndex !== slideIndex) return;
       if (img.naturalWidth > 0) {
-        showLightboxImage(img);
+        showLightboxImage(img, slideIndex, keepsakeTitle);
       } else {
         showLightboxFallback(keepsakeTitle);
       }
