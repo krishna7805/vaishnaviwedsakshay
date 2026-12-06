@@ -720,6 +720,12 @@
             <div class="venue-layout-grid">
               <!-- Left: Complete Address & Venue Breakdown -->
               <div class="venue-info-col stagger-item" style="--stagger: 2;">
+                <div class="venue-haldi-block">
+                  <span class="venue-badge venue-badge--haldi">Haldi Venue</span>
+                  <p class="haldi-venue-title">Our Residence</p>
+                  <p class="haldi-venue-time">Thursday, 17 December 2026 • 10:00 AM – 12:00 PM</p>
+                </div>
+                
                 <div class="venue-primary-block">
                   <span class="venue-badge">Sangeet &amp; Wedding Venue</span>
                   <h3 class="venue-name">Raj Palace</h3>
@@ -733,11 +739,7 @@
                 </div>
 
                 <!-- Clearly Distinguished Haldi Venue Block -->
-                <div class="venue-haldi-block">
-                  <span class="venue-badge venue-badge--haldi">Haldi Venue</span>
-                  <p class="haldi-venue-title">Our Residence</p>
-                  <p class="haldi-venue-time">Thursday, 17 December 2026 • 10:00 AM – 12:00 PM</p>
-                </div>
+                
 
                 <div class="venue-actions">
                   <a
@@ -756,52 +758,33 @@
                 </div>
               </div>
 
-              <!-- Right: Venue Map Preview Card -->
+              <!-- Right: Interactive Google Map Embed Card -->
               <div class="venue-map-col stagger-item" style="--stagger: 3;">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Raj+Palace+Opposite+Silver+Star+Shegaon+Rahatgaon+Road+Amravati"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="venue-map-preview"
-                  aria-label="Open Raj Palace, Opposite Silver Star, Shegaon–Rahatgaon Road, Amravati in Google Maps"
-                >
-                  <div class="venue-map-media" data-photo-slot="venue-map">
-                    <img
-                      src="Wedding-Card/assets/util/map.png"
-                      alt="Location map showing Raj Palace opposite Silver Star on Shegaon–Rahatgaon Road, Amravati"
-                      class="slot-image venue-map-image"
-                      width="1956"
-                      height="1286"
+                <div class="venue-map-preview">
+                  <div class="venue-map-media">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14901.855690983904!2d77.75944812750625!3d20.974032736379623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd6a39bfc56d189%3A0x3c2a997a8b5406a9!2sRaj%20Palace!5e0!3m2!1sen!2sin!4v1796591239212!5m2!1sen!2sin"
+                      width="600"
+                      height="450"
+                      class="venue-map-iframe"
+                      title="Google Map showing Raj Palace, Shegaon–Rahatgaon Road, Amravati"
+                      allowfullscreen=""
                       loading="lazy"
-                      decoding="async"
-                      style="--img-pos: 48% 45%;"
-                    />
-                    <span class="map-pin-chip" aria-hidden="true">Raj Palace • Amravati</span>
-
-                    <!-- Architectural Map Grid & Route Graphic (Fallback if map image fails) -->
-                    <div class="slot-fallback venue-map-fallback">
-                      <svg class="map-art-svg" viewBox="0 0 400 280" fill="none" aria-hidden="true">
-                        <rect width="400" height="280" fill="#2A050E" />
-                        <path d="M0 60H400M0 120H400M0 180H400M0 240H400" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
-                        <path d="M80 0V280M160 0V280M240 0V280M320 0V280" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
-                        <path d="M24 220C110 190 215 135 376 72" stroke="rgba(231,200,120,0.45)" stroke-width="10" stroke-linecap="round" />
-                        <path d="M24 220C110 190 215 135 376 72" stroke="#F6E2A5" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round" />
-                        <rect x="135" y="176" width="84" height="24" rx="12" fill="rgba(50,6,17,0.9)" stroke="rgba(231,200,120,0.45)" />
-                        <text x="177" y="192" text-anchor="middle" fill="#F6E2A5" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Opposite Silver Star</text>
-                        <circle cx="235" cy="118" r="28" fill="rgba(200,157,70,0.18)" />
-                        <circle cx="235" cy="118" r="18" fill="rgba(200,157,70,0.28)" />
-                        <path d="M235 86C224.5 86 216 94.5 216 105C216 119 235 136 235 136C235 136 254 119 254 105C254 94.5 245.5 86 235 86Z" fill="#E7C878" stroke="#320611" stroke-width="2" />
-                        <circle cx="235" cy="105" r="6" fill="#320611" />
-                        <text x="200" y="254" text-anchor="middle" fill="rgba(251,246,235,0.75)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" letter-spacing="1.2">SHEGAON–RAHATGAON ROAD, AMRAVATI</text>
-                      </svg>
-                    </div>
+                      referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
                   </div>
 
-                  <div class="map-preview-overlay">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Raj+Palace+Opposite+Silver+Star+Shegaon+Rahatgaon+Road+Amravati"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="map-preview-overlay"
+                    aria-label="Open Raj Palace, Opposite Silver Star, Shegaon–Rahatgaon Road, Amravati in Google Maps"
+                  >
                     <span class="map-preview-title">Raj Palace, Amravati</span>
                     <span class="map-preview-cta">Tap for Directions &rarr;</span>
-                  </div>
-                </a>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
