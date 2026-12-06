@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Reception-Card Starter Stylesheet
+   Theme: Modern Luxury Indian Reception (Burgundy, Champagne Gold & Ivory)
+   ========================================================================== */
+
+:root {
+  --color-burgundy: #521020;
+  --color-burgundy-dark: #320712;
+  --color-champagne-gold: #d8be85;
+  --color-ivory: #fcf9f2;
+  --color-text: #2c181d;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Montserrat", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-family: var(--font-body);
+  color: var(--color-ivory);
+  background: radial-gradient(circle at top, var(--color-burgundy), var(--color-burgundy-dark));
+}
+
+.starter-card {
+  max-width: 580px;
+  width: 100%;
+  padding: 2.75rem 2rem;
+  text-align: center;
+  background: rgba(252, 249, 242, 0.04);
+  border: 1px solid rgba(216, 190, 133, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.starter-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-champagne-gold);
+  margin-bottom: 1rem;
+}
+
+.starter-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 600;
+  color: var(--color-ivory);
+  margin-bottom: 1rem;
+}
+
+.starter-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(252, 249, 242, 0.82);
+  margin-bottom: 1.75rem;
+}
+
+.starter-btn {
+  padding: 0.8rem 1.6rem;
+  border: 1px solid var(--color-champagne-gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-champagne-gold);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.starter-btn:hover,
+.starter-btn:focus-visible {
+  background-color: var(--color-champagne-gold);
+  color: var(--color-burgundy-dark);
+  outline: none;
+}
+
+.starter-status {
+  margin-top: 1rem;
+  min-height: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--color-champagne-gold);
+}

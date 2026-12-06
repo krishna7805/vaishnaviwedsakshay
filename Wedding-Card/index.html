@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation | Akshay &amp; Vaishnavi Kahlorkar</title>
+
+  <!-- Google Fonts: Elegant Devanagari (for exact invocations) & Royal English Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="view-cover">
+  <!-- Ambient Gold Dust Particle Canvas -->
+  <canvas id="goldDustCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       COVER TOP BAR (Shown while viewing the 3D Velvet Cover)
+       ====================================================================== -->
+  <header class="cover-top-bar" id="coverTopBar">
+    <div class="stage-pill" aria-label="Wedding Invitation">
+      <span class="stage-dot" aria-hidden="true"></span>
+      <span class="stage-pill-full">Wedding Invitation • Akshay &amp; Vaishnavi</span>
+      <span class="stage-pill-short">Akshay &amp; Vaishnavi</span>
+    </div>
+
+    <!-- Background Music Control (Cover View) -->
+    <button
+      type="button"
+      class="music-control"
+      data-music-toggle
+      aria-pressed="false"
+      aria-label="Play or pause background wedding music"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="music-label" data-music-label>Music: Off</span>
+    </button>
+  </header>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Audio Element (Owner: place audio file at Wedding-Card/assets/audio/wedding-music.mp3) -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/audio/wedding-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ======================================================================
+       STAGE 1: 3D VELVET INVITATION BOOK OPENING SCREEN
+       ====================================================================== -->
+  <section id="openingStage" class="invitation-stage" aria-label="Wedding Invitation Velvet Cover">
+    <div class="book-scene">
+      <div id="weddingBook" class="wedding-book" data-state="closed">
+
+        <!-- RIGHT BASE: INNER IVORY WELCOME SPREAD (Visible when velvet cover opens) -->
+        <div class="book-base" aria-label="Invitation Opening Spread">
+          <div class="paper-stack" aria-hidden="true"></div>
+
+          <div class="ivory-page">
+            <div class="ivory-border-outer">
+              <div class="ivory-border-inner">
+                <svg class="lotus-divider" viewBox="0 0 220 36" fill="none" aria-hidden="true">
+                  <path d="M10 18H82" stroke="url(#goldStrokeInner)" stroke-width="1.2" />
+                  <path d="M138 18H210" stroke="url(#goldStrokeInner)" stroke-width="1.2" />
+                  <path
+                    d="M110 5C114 11 119 14 125 18C119 22 114 25 110 31C106 25 101 22 95 18C101 14 106 11 110 5Z"
+                    stroke="url(#goldStrokeInner)"
+                    stroke-width="1.4"
+                    fill="rgba(200, 157, 70, 0.14)"
+                  />
+                  <circle cx="88" cy="18" r="2.2" fill="#C89D46" />
+                  <circle cx="132" cy="18" r="2.2" fill="#C89D46" />
+                  <defs>
+                    <linearGradient id="goldStrokeInner" x1="0" y1="0" x2="220" y2="36" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#9B7424" />
+                      <stop offset="0.5" stop-color="#D9B35F" />
+                      <stop offset="1" stop-color="#9B7424" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <div class="book-invocation-mini" lang="mr">
+                  <p>।। श्री गणेशाय मनः ॥</p>
+                  <p>।। श्री गजानन महाराज प्रसन ।।</p>
+                  <p>।। ॐ लहरीनाथाय नमः ॥</p>
+                </div>
+
+                <h2 class="inner-heading">With Joyful Hearts</h2>
+
+                <div class="inner-couple-block">
+                  <p class="couple-name">Akshay</p>
+                  <span class="couple-ampersand" aria-hidden="true">&amp;</span>
+                  <p class="couple-name">Vaishnavi</p>
+                </div>
+
+                <p class="inner-date-slot">Friday, 18 December 2026 • 10:45 AM</p>
+
+                <div class="book-open-actions">
+                  <button type="button" id="enterInvitationBtn" class="enter-invitation-btn">
+                    Enter Invitation
+                  </button>
+                  <button type="button" id="closeBookBtn" class="close-book-btn">
+                    Close Velvet Cover
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SWINGING 3D VELVET FRONT COVER -->
+        <div
+          id="bookCover"
+          class="book-cover"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-label="Tap to open the wedding invitation cover"
+        >
+          <div class="cover-face cover-front">
+            <div class="book-spine" aria-hidden="true">
+              <span class="spine-band"></span>
+              <span class="spine-band"></span>
+              <span class="spine-band"></span>
+            </div>
+
+            <div class="gold-frame-outer">
+              <div class="gold-frame-inner">
+                <!-- Four Ornamental Gold Floral Corners (SVG) -->
+                <svg class="corner-ornament corner-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <path d="M6 74V22C6 13.1634 13.1634 6 22 6H74" stroke="url(#cornerGoldTL)" stroke-width="1.6" />
+                  <path d="M13 58V24C13 17.9249 17.9249 13 24 13H58" stroke="url(#cornerGoldTL)" stroke-width="1" stroke-opacity="0.75" />
+                  <path d="M22 22C28 16 36 16 40 22C36 28 28 28 22 22Z" stroke="url(#cornerGoldTL)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <path d="M22 22C16 28 16 36 22 40C28 36 28 28 22 22Z" stroke="url(#cornerGoldTL)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <circle cx="22" cy="22" r="3" fill="#E7C878" />
+                  <defs>
+                    <linearGradient id="cornerGoldTL" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F6E2A5" />
+                      <stop offset="0.5" stop-color="#C89D46" />
+                      <stop offset="1" stop-color="#9B7424" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <svg class="corner-ornament corner-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <path d="M6 74V22C6 13.1634 13.1634 6 22 6H74" stroke="url(#cornerGoldTR)" stroke-width="1.6" />
+                  <path d="M13 58V24C13 17.9249 17.9249 13 24 13H58" stroke="url(#cornerGoldTR)" stroke-width="1" stroke-opacity="0.75" />
+                  <path d="M22 22C28 16 36 16 40 22C36 28 28 28 22 22Z" stroke="url(#cornerGoldTR)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <path d="M22 22C16 28 16 36 22 40C28 36 28 28 22 22Z" stroke="url(#cornerGoldTR)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <circle cx="22" cy="22" r="3" fill="#E7C878" />
+                  <defs>
+                    <linearGradient id="cornerGoldTR" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F6E2A5" />
+                      <stop offset="0.5" stop-color="#C89D46" />
+                      <stop offset="1" stop-color="#9B7424" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <svg class="corner-ornament corner-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <path d="M6 74V22C6 13.1634 13.1634 6 22 6H74" stroke="url(#cornerGoldBL)" stroke-width="1.6" />
+                  <path d="M13 58V24C13 17.9249 17.9249 13 24 13H58" stroke="url(#cornerGoldBL)" stroke-width="1" stroke-opacity="0.75" />
+                  <path d="M22 22C28 16 36 16 40 22C36 28 28 28 22 22Z" stroke="url(#cornerGoldBL)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <path d="M22 22C16 28 16 36 22 40C28 36 28 28 22 22Z" stroke="url(#cornerGoldBL)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <circle cx="22" cy="22" r="3" fill="#E7C878" />
+                  <defs>
+                    <linearGradient id="cornerGoldBL" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F6E2A5" />
+                      <stop offset="0.5" stop-color="#C89D46" />
+                      <stop offset="1" stop-color="#9B7424" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <svg class="corner-ornament corner-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <path d="M6 74V22C6 13.1634 13.1634 6 22 6H74" stroke="url(#cornerGoldBR)" stroke-width="1.6" />
+                  <path d="M13 58V24C13 17.9249 17.9249 13 24 13H58" stroke="url(#cornerGoldBR)" stroke-width="1" stroke-opacity="0.75" />
+                  <path d="M22 22C28 16 36 16 40 22C36 28 28 28 22 22Z" stroke="url(#cornerGoldBR)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <path d="M22 22C16 28 16 36 22 40C28 36 28 28 22 22Z" stroke="url(#cornerGoldBR)" stroke-width="1.2" fill="rgba(231,200,120,0.14)" />
+                  <circle cx="22" cy="22" r="3" fill="#E7C878" />
+                  <defs>
+                    <linearGradient id="cornerGoldBR" x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F6E2A5" />
+                      <stop offset="0.5" stop-color="#C89D46" />
+                      <stop offset="1" stop-color="#9B7424" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <div class="cover-content">
+                  <!-- Ornate Traditional Maharashtrian Ganesh Emblem -->
+                  <div class="ganesh-emblem-wrap" title="Shree Ganesh Emblem">
+                    <svg class="ganesh-emblem" viewBox="0 0 120 120" fill="none" aria-label="Traditional Shree Ganesh emblem">
+                      <!-- Lotus Mandala Halo -->
+                      <circle cx="60" cy="60" r="54" stroke="url(#emblemGold)" stroke-width="1.1" stroke-dasharray="2.5 3.5" />
+                      <circle cx="60" cy="60" r="47" stroke="url(#emblemGold)" stroke-width="1.5" />
+                      <!-- 8 Cardinal & Diagonal Lotus Points -->
+                      <path d="M60 7L63 14H57L60 7Z" fill="#F8E5AB" />
+                      <path d="M60 113L63 106H57L60 113Z" fill="#F8E5AB" />
+                      <path d="M7 60L14 57V63L7 60Z" fill="#F8E5AB" />
+                      <path d="M113 60L106 57V63L113 60Z" fill="#F8E5AB" />
+                      <!-- Three-Tiered Royal Mukut (Crown) -->
+                      <path d="M48 31L60 19L72 31" stroke="url(#emblemGold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M44 35H76" stroke="url(#emblemGold)" stroke-width="1.8" stroke-linecap="round" />
+                      <path d="M47 31H73" stroke="url(#emblemGold)" stroke-width="1.2" stroke-linecap="round" />
+                      <circle cx="60" cy="25" r="2.2" fill="#F8E5AB" />
+                      <!-- Sacred Tilak & Eyes -->
+                      <path d="M60 38V45" stroke="url(#emblemGold)" stroke-width="2" stroke-linecap="round" />
+                      <circle cx="53" cy="44" r="1.4" fill="#F8E5AB" />
+                      <circle cx="67" cy="44" r="1.4" fill="#F8E5AB" />
+                      <!-- Ornate Ears -->
+                      <path d="M45 39C33 38 26 48 30 60C33 68 41 67 46 60" stroke="url(#emblemGold)" stroke-width="2" stroke-linecap="round" fill="rgba(231, 200, 120, 0.08)" />
+                      <path d="M75 39C87 38 94 48 90 60C87 68 79 67 74 60" stroke="url(#emblemGold)" stroke-width="2" stroke-linecap="round" fill="rgba(231, 200, 120, 0.08)" />
+                      <!-- Graceful Curved Trunk -->
+                      <path d="M51 40C47 49 48 60 56 67C64 73 70 79 65 89C62 95 53 95 49 90" stroke="url(#emblemGold)" stroke-width="2.4" stroke-linecap="round" />
+                      <!-- Tusk & Modak -->
+                      <path d="M68 58C72 62 72 67 68 70" stroke="url(#emblemGold)" stroke-width="1.8" stroke-linecap="round" />
+                      <!-- Lotus Pedestal Base -->
+                      <path d="M38 96C45 92 52 98 60 98C68 98 75 92 82 96" stroke="url(#emblemGold)" stroke-width="1.5" stroke-linecap="round" />
+                      <defs>
+                        <linearGradient id="emblemGold" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#F8E5AB" />
+                          <stop offset="0.5" stop-color="#D4AF37" />
+                          <stop offset="1" stop-color="#9B7424" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <span class="emblem-caption" lang="mr">।। श्री गणेशाय मनः ॥</span>
+                  </div>
+
+                  <!-- English Wedding Title -->
+                  <div class="cover-title-group">
+                    <p class="cover-royal-tag">A Sacred Maharashtrian Union</p>
+                    <h1 class="cover-english-title">Wedding Invitation</h1>
+                  </div>
+
+                  <!-- Central Gold Medallion with Couple Names -->
+                  <div class="couple-medallion">
+                    <div class="medallion-ring">
+                      <span class="couple-cover-name">Akshay</span>
+                      <span class="couple-cover-divider" aria-hidden="true">✦ &amp; ✦</span>
+                      <span class="couple-cover-name">Vaishnavi</span>
+                      <span class="couple-cover-surname">Kahlorkar &amp; Pachghare</span>
+                    </div>
+                  </div>
+
+                  <!-- Wedding Date -->
+                  <p class="cover-date-text">Friday, 18 December 2026</p>
+
+                  <!-- Tap-to-Open Embossed Gold Seal CTA -->
+                  <div class="tap-seal-wrap">
+                    <span class="tap-seal-btn">
+                      <span class="seal-shimmer" aria-hidden="true"></span>
+                      <span class="seal-text">Tap to Open</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK FACE: Deep Burgundy Silk Lining -->
+          <div class="cover-face cover-back" aria-hidden="true">
+            <div class="silk-lining-frame">
+              <div class="silk-crest">
+                <p class="silk-monogram">A &amp; V</p>
+                <span class="silk-line"></span>
+                <p class="silk-english">18 December 2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p id="interactionHint" class="interaction-hint">
+      Tap or click the velvet cover to open the invitation
+    </p>
+  </section>
+
+  <!-- ======================================================================
+       STAGE 2 & 3: COMPLETE INNER WEDDING INVITATION EXPERIENCE
+       ====================================================================== -->
+  <main id="innerInvitation" class="inner-invitation" hidden>
+
+    <!-- Unified Sticky Royal Header (No overlap, responsive mobile drawer) -->
+    <nav class="sticky-royal-header" aria-label="Invitation Navigation">
+      <div class="sticky-header-inner">
+        <a href="#invocation-section" class="nav-brand">Akshay &amp; Vaishnavi</a>
+
+        <ul id="navLinksList" class="nav-links">
+          <li><a href="#invocation-section">Blessings</a></li>
+          <li><a href="#couple-section">Couple</a></li>
+          <li><a href="#countdown-section">Countdown</a></li>
+          <li><a href="#functions-section">Functions</a></li>
+          <li><a href="#venue-section">Venue</a></li>
+          <li><a href="#gallery-section">Gallery</a></li>
+        </ul>
+
+        <div class="header-utility-actions">
+          <button
+            type="button"
+            id="replayCoverBtn"
+            class="replay-cover-btn"
+            aria-label="Return to velvet invitation cover"
+          >
+            Velvet Cover
+          </button>
+
+          <button
+            type="button"
+            class="music-control music-control--compact"
+            data-music-toggle
+            aria-pressed="false"
+            aria-label="Play or pause background wedding music"
+          >
+            <span class="music-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="music-label" data-music-label>Music: Off</span>
+          </button>
+
+          <button
+            type="button"
+            id="navMenuToggle"
+            class="nav-menu-toggle"
+            aria-expanded="false"
+            aria-controls="navLinksList"
+            aria-label="Toggle navigation menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         SECTION 1: RELIGIOUS INVOCATION & GRAND WELCOME BANNER
+         ==================================================================== -->
+    <section id="invocation-section" class="inv-section invocation-hero">
+      <div class="container">
+        <article class="ivory-royal-card reveal-on-scroll reveal-curtain" data-reveal-group>
+          <div class="royal-card-frame">
+            <!-- Richer Traditional Ganesh Crest -->
+            <div class="hero-emblem-row stagger-item" style="--stagger: 0;">
+              <svg class="hero-ganesh-svg" viewBox="0 0 120 120" fill="none" aria-label="Traditional Shree Ganesh emblem">
+                <circle cx="60" cy="60" r="54" stroke="url(#heroGold)" stroke-width="1.2" stroke-dasharray="2.5 3.5" />
+                <circle cx="60" cy="60" r="47" stroke="url(#heroGold)" stroke-width="1.6" />
+                <path d="M60 7L63 14H57L60 7Z" fill="#8C651D" />
+                <path d="M60 113L63 106H57L60 113Z" fill="#8C651D" />
+                <path d="M7 60L14 57V63L7 60Z" fill="#8C651D" />
+                <path d="M113 60L106 57V63L113 60Z" fill="#8C651D" />
+                <path d="M48 31L60 19L72 31" stroke="url(#heroGold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M44 35H76" stroke="url(#heroGold)" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M47 31H73" stroke="url(#heroGold)" stroke-width="1.2" stroke-linecap="round" />
+                <circle cx="60" cy="25" r="2.2" fill="#8C651D" />
+                <path d="M60 38V45" stroke="url(#heroGold)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="53" cy="44" r="1.4" fill="#4E0C1D" />
+                <circle cx="67" cy="44" r="1.4" fill="#4E0C1D" />
+                <path d="M45 39C33 38 26 48 30 60C33 68 41 67 46 60" stroke="url(#heroGold)" stroke-width="2" stroke-linecap="round" fill="rgba(200, 157, 70, 0.1)" />
+                <path d="M75 39C87 38 94 48 90 60C87 68 79 67 74 60" stroke="url(#heroGold)" stroke-width="2" stroke-linecap="round" fill="rgba(200, 157, 70, 0.1)" />
+                <path d="M51 40C47 49 48 60 56 67C64 73 70 79 65 89C62 95 53 95 49 90" stroke="url(#heroGold)" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M68 58C72 62 72 67 68 70" stroke="url(#heroGold)" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M38 96C45 92 52 98 60 98C68 98 75 92 82 96" stroke="url(#heroGold)" stroke-width="1.5" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="heroGold" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#8C651D" />
+                    <stop offset="0.5" stop-color="#C89D46" />
+                    <stop offset="1" stop-color="#4E0C1D" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <p class="section-eyebrow stagger-item" style="--stagger: 1;">Divine Blessings</p>
+
+            <!-- Exact Religious Invocations (Unmodified) -->
+            <div class="invocation-lines stagger-item" style="--stagger: 2;" lang="mr">
+              <p class="invocation-line">।। श्री गणेशाय मनः ॥</p>
+              <p class="invocation-line">।। श्री गजानन महाराज प्रसन ।।</p>
+              <p class="invocation-line">।। ॐ लहरीनाथाय नमः ॥</p>
+            </div>
+
+            <!-- Paithani-Inspired Floral Divider -->
+            <div class="paithani-divider reveal-divider" aria-hidden="true">
+              <svg viewBox="0 0 320 28" fill="none">
+                <path d="M8 14H122" stroke="#C89D46" stroke-width="1.2" />
+                <path d="M198 14H312" stroke="#C89D46" stroke-width="1.2" />
+                <polygon points="160,3 171,14 160,25 149,14" stroke="#8C651D" stroke-width="1.4" fill="rgba(200,157,70,0.22)" />
+                <polygon points="136,8 142,14 136,20 130,14" fill="#C89D46" />
+                <polygon points="184,8 190,14 184,20 178,14" fill="#C89D46" />
+                <circle cx="160" cy="14" r="3" fill="#4E0C1D" />
+              </svg>
+            </div>
+
+            <p class="hero-invite-lead stagger-item" style="--stagger: 3;">
+              Together with their beloved families, you are cordially invited to celebrate the wedding of
+            </p>
+
+            <h1 class="hero-couple-names stagger-item" style="--stagger: 4;">
+              <span>Akshay</span>
+              <span class="hero-amp">&amp;</span>
+              <span>Vaishnavi</span>
+            </h1>
+
+            <div class="hero-date-ribbon stagger-item" style="--stagger: 5;">
+              <span>Friday, 18 December 2026</span>
+              <span class="ribbon-sep" aria-hidden="true">•</span>
+              <span>Wedding Muhurat: 10:45 AM</span>
+            </div>
+
+            <div class="hero-cta-row stagger-item" style="--stagger: 6;">
+              <a href="#functions-section" class="btn-primary-gold">Explore Celebrations</a>
+              <a href="#venue-section" class="btn-outline-burgundy">Wedding Venue</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: COUPLE INTRODUCTION
+         ==================================================================== -->
+    <section id="couple-section" class="inv-section couple-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll" data-reveal-group>
+          <p class="section-eyebrow-light stagger-item" style="--stagger: 0;">Two Hearts, Two Families</p>
+          <h2 class="section-title-light stagger-item" style="--stagger: 1;">The Bride &amp; The Groom</h2>
+          <div class="paithani-divider light reveal-divider" aria-hidden="true">
+            <svg viewBox="0 0 320 28" fill="none">
+              <path d="M8 14H122" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.7" />
+              <path d="M198 14H312" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.7" />
+              <polygon points="160,3 171,14 160,25 149,14" stroke="#F6E2A5" stroke-width="1.4" fill="rgba(246,226,165,0.18)" />
+              <polygon points="136,8 142,14 136,20 130,14" fill="#E7C878" />
+              <polygon points="184,8 190,14 184,20 178,14" fill="#E7C878" />
+              <circle cx="160" cy="14" r="3" fill="#F6E2A5" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="couple-grid" data-reveal-group>
+          <!-- Groom Card -->
+          <article class="family-card groom-card reveal-on-scroll reveal-curtain stagger-item" style="--stagger: 0;">
+            <div class="family-card-inner">
+              <span class="role-badge">The Groom</span>
+              <!-- Owner: place groom photo at Wedding-Card/assets/images/groom-portrait.jpg -->
+              <div class="portrait-placeholder" data-photo-slot="groom">
+                <img
+                  src="assets/images/groom-portrait.jpg"
+                  alt="Portrait of Groom Akshay Pachghare"
+                  class="slot-image"
+                />
+                <div class="slot-fallback">
+                  <svg class="crest-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" stroke="#C89D46" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <circle cx="32" cy="32" r="22" stroke="#C89D46" stroke-width="0.9" stroke-opacity="0.6" />
+                    <text x="32" y="39" text-anchor="middle" fill="#4E0C1D" font-family="Cinzel, serif" font-size="20" font-weight="600">A</text>
+                  </svg>
+                  <span class="slot-hint">Akshay Pachghare</span>
+                </div>
+              </div>
+              <h3 class="person-name">Akshay</h3>
+              <p class="lineage-label">Son of</p>
+              <p class="lineage-names">Smt. Surekha and Shri. Rajendra Shriramji Pachghare</p>
+            </div>
+          </article>
+
+          <!-- Center Sacred Bond Emblem -->
+          <div class="couple-union-divider reveal-on-scroll stagger-item" style="--stagger: 1;" aria-hidden="true">
+            <div class="union-medallion">
+              <span class="union-text">Weds</span>
+            </div>
+          </div>
+
+          <!-- Bride Card -->
+          <article class="family-card bride-card reveal-on-scroll reveal-curtain stagger-item" style="--stagger: 2;">
+            <div class="family-card-inner">
+              <span class="role-badge">The Bride</span>
+              <!-- Owner: place bride photo at Wedding-Card/assets/images/bride-portrait.jpg -->
+              <div class="portrait-placeholder" data-photo-slot="bride">
+                <img
+                  src="assets/images/bride-portrait.jpg"
+                  alt="Portrait of Bride Vaishnavi Kahlorkar"
+                  class="slot-image"
+                />
+                <div class="slot-fallback">
+                  <svg class="crest-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" stroke="#C89D46" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <circle cx="32" cy="32" r="22" stroke="#C89D46" stroke-width="0.9" stroke-opacity="0.6" />
+                    <text x="32" y="39" text-anchor="middle" fill="#4E0C1D" font-family="Cinzel, serif" font-size="20" font-weight="600">V</text>
+                  </svg>
+                  <span class="slot-hint">Vaishnavi Kahlorkar</span>
+                </div>
+              </div>
+              <h3 class="person-name">Vaishnavi</h3>
+              <p class="lineage-label">Daughter of</p>
+              <p class="lineage-names">Smt. Vidhya and Late Shri. Chandrashekar Vasudevrao Kahlorkar</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: WEDDING DATE & LIVE COUNTDOWN TIMER
+         ==================================================================== -->
+    <section id="countdown-section" class="inv-section countdown-section">
+      <div class="container">
+        <div class="countdown-panel reveal-on-scroll reveal-curtain" data-reveal-group>
+          <p class="section-eyebrow stagger-item" style="--stagger: 0;">Save the Auspicious Date</p>
+          <h2 class="section-title-dark stagger-item" style="--stagger: 1;">Counting Down to the Wedding Muhurat</h2>
+          <p class="countdown-date-summary stagger-item" style="--stagger: 2;">
+            Friday, 18 December 2026 &nbsp;|&nbsp; Wedding Muhurat: 10:45 AM
+          </p>
+
+          <div id="countdownGrid" class="countdown-grid" role="timer" aria-live="off">
+            <div class="time-box stagger-item" style="--stagger: 2;">
+              <span class="time-value" id="cdDays">00</span>
+              <span class="time-label">Days</span>
+            </div>
+            <div class="time-box stagger-item" style="--stagger: 3;">
+              <span class="time-value" id="cdHours">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <div class="time-box stagger-item" style="--stagger: 4;">
+              <span class="time-value" id="cdMinutes">00</span>
+              <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-box stagger-item" style="--stagger: 5;">
+              <span class="time-value" id="cdSeconds">00</span>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+
+          <p id="countdownStatus" class="countdown-status stagger-item" style="--stagger: 6;">
+            Until Akshay &amp; Vaishnavi tie the sacred knot
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: WEDDING FUNCTIONS (Visually Distinct Ceremonial Cards)
+         ==================================================================== -->
+    <section id="functions-section" class="inv-section functions-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll" data-reveal-group>
+          <p class="section-eyebrow-light stagger-item" style="--stagger: 0;">Wedding Celebrations</p>
+          <h2 class="section-title-light stagger-item" style="--stagger: 1;">Ceremonies &amp; Schedule</h2>
+          <div class="paithani-divider light reveal-divider" aria-hidden="true">
+            <svg viewBox="0 0 320 28" fill="none">
+              <path d="M8 14H122" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.7" />
+              <path d="M198 14H312" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.7" />
+              <polygon points="160,3 171,14 160,25 149,14" stroke="#F6E2A5" stroke-width="1.4" fill="rgba(246,226,165,0.18)" />
+              <polygon points="136,8 142,14 136,20 130,14" fill="#E7C878" />
+              <polygon points="184,8 190,14 184,20 178,14" fill="#E7C878" />
+              <circle cx="160" cy="14" r="3" fill="#F6E2A5" />
+            </svg>
+          </div>
+          <p class="section-sub-light stagger-item" style="--stagger: 2;">
+            We warmly look forward to celebrating each sacred ritual with your presence and blessings.
+          </p>
+        </div>
+
+        <div class="events-stack">
+
+          <!-- EVENT 1: HALDI CEREMONY -->
+          <article class="event-showcase event-haldi reveal-on-scroll reveal-curtain" data-reveal-group aria-labelledby="haldi-heading">
+            <div class="event-accent-strip" aria-hidden="true"></div>
+            <div class="event-visual stagger-item" style="--stagger: 0;">
+              <div class="event-icon-medallion haldi-medallion">
+                <svg viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                  <circle cx="36" cy="36" r="32" stroke="#9B7424" stroke-width="1.3" stroke-dasharray="4 3" />
+                  <path d="M20 38C20 47.9411 27.1634 54 36 54C44.8366 54 52 47.9411 52 38H20Z" fill="#D99B26" fill-opacity="0.22" stroke="#8C651D" stroke-width="1.7" />
+                  <path d="M24 34C27 29 31 28 36 28C41 28 45 29 48 34" stroke="#8C651D" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="36" cy="21" r="3.5" fill="#D99B26" />
+                  <circle cx="27" cy="24" r="2.3" fill="#C89D46" />
+                  <circle cx="45" cy="24" r="2.3" fill="#C89D46" />
+                </svg>
+              </div>
+              <span class="event-day-tag">Day One • Morning</span>
+            </div>
+
+            <div class="event-details">
+              <h3 id="haldi-heading" class="event-title stagger-item" style="--stagger: 1;">Haldi Ceremony</h3>
+              <p class="event-summary stagger-item" style="--stagger: 2;">
+                An auspicious morning filled with traditional turmeric blessings, warmth, and family joy.
+              </p>
+              <dl class="event-meta-list stagger-item" style="--stagger: 3;">
+                <div class="meta-item">
+                  <dt>Date</dt>
+                  <dd>Thursday, 17 December 2026</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Time</dt>
+                  <dd>10:00 AM – 12:00 PM</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Venue</dt>
+                  <dd>Our Residence</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- EVENT 2: SANGEET CEREMONY -->
+          <article class="event-showcase event-sangeet reveal-on-scroll reveal-curtain" data-reveal-group aria-labelledby="sangeet-heading">
+            <div class="event-accent-strip" aria-hidden="true"></div>
+            <div class="event-visual stagger-item" style="--stagger: 0;">
+              <div class="event-icon-medallion sangeet-medallion">
+                <svg viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                  <circle cx="36" cy="36" r="32" stroke="#E7C878" stroke-width="1.3" stroke-dasharray="4 3" />
+                  <path d="M32 48V24L48 20V44" stroke="#F6E2A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="28" cy="48" r="4.5" stroke="#F6E2A5" stroke-width="1.7" fill="rgba(246,226,165,0.2)" />
+                  <circle cx="44" cy="44" r="4.5" stroke="#F6E2A5" stroke-width="1.7" fill="rgba(246,226,165,0.2)" />
+                  <path d="M21 20L22.5 23.5L26 25L22.5 26.5L21 30L19.5 26.5L16 25L19.5 23.5L21 20Z" fill="#E7C878" />
+                </svg>
+              </div>
+              <span class="event-day-tag">Day One • Evening</span>
+            </div>
+
+            <div class="event-details">
+              <h3 id="sangeet-heading" class="event-title stagger-item" style="--stagger: 1;">Sangeet Ceremony</h3>
+              <p class="event-summary stagger-item" style="--stagger: 2;">
+                An enchanting evening of music, dance, and celebration as both families come together.
+              </p>
+              <dl class="event-meta-list stagger-item" style="--stagger: 3;">
+                <div class="meta-item">
+                  <dt>Date</dt>
+                  <dd>Thursday, 17 December 2026</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Time</dt>
+                  <dd>7:30 PM – 10:00 PM</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Venue</dt>
+                  <dd>Raj Palace, Shegaon–Rahatgaon Road, Amravati</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- EVENT 3: WEDDING CEREMONY -->
+          <article class="event-showcase event-wedding reveal-on-scroll reveal-curtain" data-reveal-group aria-labelledby="wedding-heading">
+            <div class="event-accent-strip" aria-hidden="true"></div>
+            <div class="event-visual stagger-item" style="--stagger: 0;">
+              <div class="event-icon-medallion wedding-medallion">
+                <svg viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                  <circle cx="36" cy="36" r="32" stroke="#C89D46" stroke-width="1.5" />
+                  <path d="M27 32H45L48 48C48 52.4183 42.6274 56 36 56C29.3726 56 24 52.4183 24 48L27 32Z" fill="rgba(200,157,70,0.18)" stroke="#4E0C1D" stroke-width="1.8" />
+                  <path d="M29 32C29 27 32 23 36 21C40 23 43 27 43 32" stroke="#8C651D" stroke-width="1.6" />
+                  <path d="M36 15V21" stroke="#4E0C1D" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M23 26L28 31M49 26L44 31" stroke="#8C651D" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="event-day-tag">Day Two • Muhurat</span>
+            </div>
+
+            <div class="event-details">
+              <h3 id="wedding-heading" class="event-title stagger-item" style="--stagger: 1;">Wedding Ceremony</h3>
+              <p class="event-summary stagger-item" style="--stagger: 2;">
+                The auspicious sacred wedding ceremony uniting Akshay and Vaishnavi with blessings of elders and loved ones.
+              </p>
+              <dl class="event-meta-list stagger-item" style="--stagger: 3;">
+                <div class="meta-item">
+                  <dt>Date</dt>
+                  <dd>Friday, 18 December 2026</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Time</dt>
+                  <dd>10:45 AM (Wedding Muhurat)</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Venue</dt>
+                  <dd>Raj Palace, Opposite Silver Star, Shegaon–Rahatgaon Road, Amravati</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: WEDDING VENUE, MAP PREVIEW & LOCATION DISTINCTION
+         ==================================================================== -->
+    <section id="venue-section" class="inv-section venue-section">
+      <div class="container">
+        <div class="venue-card reveal-on-scroll reveal-curtain" data-reveal-group>
+          <div class="venue-card-border">
+            <p class="section-eyebrow stagger-item" style="--stagger: 0;">Location &amp; Directions</p>
+            <h2 class="section-title-dark stagger-item" style="--stagger: 1;">Wedding Venue</h2>
+
+            <div class="venue-layout-grid">
+              <!-- Left: Complete Address & Venue Breakdown -->
+              <div class="venue-info-col stagger-item" style="--stagger: 2;">
+                <div class="venue-primary-block">
+                  <span class="venue-badge">Sangeet &amp; Wedding Venue</span>
+                  <h3 class="venue-name">Raj Palace</h3>
+                  <p class="venue-address" id="weddingVenueAddress">
+                    Opposite Silver Star, Shegaon–Rahatgaon Road, Amravati
+                  </p>
+                  <ul class="venue-schedule-notes">
+                    <li><strong>Sangeet Ceremony:</strong> Thursday, 17 December 2026 • 7:30 PM – 10:00 PM</li>
+                    <li><strong>Wedding Ceremony:</strong> Friday, 18 December 2026 • 10:45 AM (Wedding Muhurat)</li>
+                  </ul>
+                </div>
+
+                <!-- Clearly Distinguished Haldi Venue Block -->
+                <div class="venue-haldi-block">
+                  <span class="venue-badge venue-badge--haldi">Haldi Venue</span>
+                  <p class="haldi-venue-title">Our Residence</p>
+                  <p class="haldi-venue-time">Thursday, 17 December 2026 • 10:00 AM – 12:00 PM</p>
+                </div>
+
+                <div class="venue-actions">
+                  <a
+                    id="googleMapsBtn"
+                    href="https://www.google.com/maps/search/?api=1&query=Raj+Palace+Opposite+Silver+Star+Shegaon+Rahatgaon+Road+Amravati"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary-burgundy"
+                  >
+                    Open in Google Maps
+                  </a>
+
+                  <button type="button" id="copyAddressBtn" class="btn-outline-burgundy">
+                    Copy Venue Address
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Stylized Interactive Map Preview Card -->
+              <div class="venue-map-col stagger-item" style="--stagger: 3;">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Raj+Palace+Opposite+Silver+Star+Shegaon+Rahatgaon+Road+Amravati"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="venue-map-preview"
+                  aria-label="Open Raj Palace, Opposite Silver Star, Shegaon–Rahatgaon Road, Amravati in Google Maps"
+                >
+                  <!-- Architectural Map Grid & Route Graphic (SVG) -->
+                  <svg class="map-art-svg" viewBox="0 0 400 280" fill="none" aria-hidden="true">
+                    <rect width="400" height="280" fill="#2A050E" />
+                    <!-- Subtle Grid Lines -->
+                    <path d="M0 60H400M0 120H400M0 180H400M0 240H400" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
+                    <path d="M80 0V280M160 0V280M240 0V280M320 0V280" stroke="rgba(231,200,120,0.1)" stroke-width="1" />
+                    <!-- Shegaon-Rahatgaon Road Corridor -->
+                    <path d="M24 220C110 190 215 135 376 72" stroke="rgba(231,200,120,0.45)" stroke-width="10" stroke-linecap="round" />
+                    <path d="M24 220C110 190 215 135 376 72" stroke="#F6E2A5" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round" />
+                    <!-- Silver Star Landmark Marker -->
+                    <rect x="135" y="176" width="84" height="24" rx="12" fill="rgba(50,6,17,0.9)" stroke="rgba(231,200,120,0.45)" />
+                    <text x="177" y="192" text-anchor="middle" fill="#F6E2A5" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Opposite Silver Star</text>
+                    <!-- Raj Palace Destination Pin -->
+                    <circle cx="235" cy="118" r="28" fill="rgba(200,157,70,0.18)" />
+                    <circle cx="235" cy="118" r="18" fill="rgba(200,157,70,0.28)" />
+                    <path d="M235 86C224.5 86 216 94.5 216 105C216 119 235 136 235 136C235 136 254 119 254 105C254 94.5 245.5 86 235 86Z" fill="#E7C878" stroke="#320611" stroke-width="2" />
+                    <circle cx="235" cy="105" r="6" fill="#320611" />
+                    <!-- Road Label -->
+                    <text x="200" y="254" text-anchor="middle" fill="rgba(251,246,235,0.75)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" letter-spacing="1.2">SHEGAON–RAHATGAON ROAD, AMRAVATI</text>
+                  </svg>
+
+                  <div class="map-preview-overlay">
+                    <span class="map-preview-title">Raj Palace, Amravati</span>
+                    <span class="map-preview-cta">Tap for Directions &rarr;</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: PHOTO GALLERY (Keepsake Frames + Lightbox Navigation)
+         ==================================================================== -->
+    <section id="gallery-section" class="inv-section gallery-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll" data-reveal-group>
+          <p class="section-eyebrow-light stagger-item" style="--stagger: 0;">Cherished Moments</p>
+          <h2 class="section-title-light stagger-item" style="--stagger: 1;">Photo Gallery</h2>
+          <div class="paithani-divider light reveal-divider" aria-hidden="true">
+            <svg viewBox="0 0 320 28" fill="none">
+              <path d="M8 14H122" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.7" />
+              <path d="M198 14H312" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.7" />
+              <polygon points="160,3 171,14 160,25 149,14" stroke="#F6E2A5" stroke-width="1.4" fill="rgba(246,226,165,0.18)" />
+              <polygon points="136,8 142,14 136,20 130,14" fill="#E7C878" />
+              <polygon points="184,8 190,14 184,20 178,14" fill="#E7C878" />
+              <circle cx="160" cy="14" r="3" fill="#F6E2A5" />
+            </svg>
+          </div>
+          <p class="section-sub-light stagger-item" style="--stagger: 2;">
+            A keepsake collection of cherished memories as Akshay and Vaishnavi step into a new chapter together.
+          </p>
+        </div>
+
+        <!-- Owner: drop matching .jpg files into Wedding-Card/assets/images/ -->
+        <div class="gallery-grid" data-reveal-group>
+          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 0;">
+            <button type="button" class="gallery-trigger" data-gallery-index="0" aria-label="View Akshay and Vaishnavi Couple Portrait">
+              <div class="gallery-frame" data-photo-slot="gallery-1">
+                <img src="assets/images/couple-portrait.jpg" alt="Akshay and Vaishnavi couple portrait" class="slot-image" />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">A Beautiful Memory</span>
+                  <span class="keepsake-sub">Couple Keepsake Frame</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Akshay &amp; Vaishnavi • Couple Portrait</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 1;">
+            <button type="button" class="gallery-trigger" data-gallery-index="1" aria-label="View Engagement Celebration">
+              <div class="gallery-frame" data-photo-slot="gallery-2">
+                <img src="assets/images/engagement-moment.jpg" alt="Engagement celebration moment" class="slot-image" />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">Captured Moments</span>
+                  <span class="keepsake-sub">Celebration Frame</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Engagement Celebration</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 2;">
+            <button type="button" class="gallery-trigger" data-gallery-index="2" aria-label="View Pachghare Family Photograph">
+              <div class="gallery-frame" data-photo-slot="gallery-3">
+                <img src="assets/images/groom-family.jpg" alt="Pachghare family photograph" class="slot-image" />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">Our Special Memories</span>
+                  <span class="keepsake-sub">Family Keepsake</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Pachghare Family</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 3;">
+            <button type="button" class="gallery-trigger" data-gallery-index="3" aria-label="View Kahlorkar Family Photograph">
+              <div class="gallery-frame" data-photo-slot="gallery-4">
+                <img src="assets/images/bride-family.jpg" alt="Kahlorkar family photograph" class="slot-image" />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">Our Special Memories</span>
+                  <span class="keepsake-sub">Family Keepsake</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Kahlorkar Family</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 4;">
+            <button type="button" class="gallery-trigger" data-gallery-index="4" aria-label="View Pre-Wedding Memories I">
+              <div class="gallery-frame" data-photo-slot="gallery-5">
+                <img src="assets/images/prewedding-1.jpg" alt="Pre-wedding memory 1" class="slot-image" />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">Captured Moments</span>
+                  <span class="keepsake-sub">Journey Together</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Pre-Wedding Memories I</figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-card reveal-on-scroll stagger-item" style="--stagger: 5;">
+            <button type="button" class="gallery-trigger" data-gallery-index="5" aria-label="View Pre-Wedding Memories II">
+              <div class="gallery-frame" data-photo-slot="gallery-6">
+                <img src="assets/images/prewedding-2.jpg" alt="Pre-wedding memory 2" class="slot-image" />
+                <div class="slot-fallback">
+                  <span class="keepsake-crest" aria-hidden="true">✦</span>
+                  <span class="keepsake-title">A Beautiful Memory</span>
+                  <span class="keepsake-sub">Journey Together</span>
+                </div>
+              </div>
+              <figcaption class="gallery-caption">Pre-Wedding Memories II</figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: CLOSING BLESSING SECTION (Grand Finale)
+         ==================================================================== -->
+    <footer id="closing-section" class="inv-section closing-section">
+      <div class="container">
+        <div class="closing-card reveal-on-scroll reveal-curtain" data-reveal-group>
+          <div class="paithani-divider light reveal-divider closing-lotus" aria-hidden="true">
+            <svg viewBox="0 0 320 28" fill="none">
+              <path d="M8 14H122" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.75" />
+              <path d="M198 14H312" stroke="#E7C878" stroke-width="1.2" stroke-opacity="0.75" />
+              <polygon points="160,3 171,14 160,25 149,14" stroke="#F6E2A5" stroke-width="1.4" fill="rgba(246,226,165,0.22)" />
+              <polygon points="136,8 142,14 136,20 130,14" fill="#E7C878" />
+              <polygon points="184,8 190,14 184,20 178,14" fill="#E7C878" />
+              <circle cx="160" cy="14" r="3" fill="#F6E2A5" />
+            </svg>
+          </div>
+
+          <p class="closing-message stagger-item" style="--stagger: 0;">
+            Your presence and blessings will make our celebration truly special.
+          </p>
+
+          <p class="closing-signature stagger-item" style="--stagger: 1;">
+            With Love, Akshay &amp; Vaishnavi
+          </p>
+
+          <div class="closing-actions stagger-item" style="--stagger: 2;">
+            <a href="#invocation-section" class="btn-outline-gold">Back to Top</a>
+            <button type="button" id="footerReplayCoverBtn" class="btn-outline-gold">
+              Replay Velvet Cover
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ======================================================================
+       UPGRADED LIGHTBOX MODAL (Prev/Next, Swipe, Keyboard & Keepsake Preview)
+       ====================================================================== -->
+  <div id="photoLightbox" class="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Photo Gallery Preview">
+    <button type="button" id="lightboxCloseBtn" class="lightbox-close" aria-label="Close photo preview">&times;</button>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" id="lightboxPrevBtn" class="lightbox-nav lightbox-prev" aria-label="Previous photograph">
+        &#10094;
+      </button>
+
+      <div class="lightbox-content-box">
+        <img id="lightboxImg" src="" alt="" class="lightbox-img" hidden />
+        <div id="lightboxKeepsake" class="lightbox-keepsake" hidden>
+          <span class="keepsake-crest" aria-hidden="true">✦</span>
+          <p class="lightbox-keepsake-title" id="lightboxKeepsakeTitle"></p>
+          <p class="lightbox-keepsake-note">Photograph will appear here once added to the album.</p>
+        </div>
+      </div>
+
+      <button type="button" id="lightboxNextBtn" class="lightbox-nav lightbox-next" aria-label="Next photograph">
+        &#10095;
+      </button>
+    </div>
+
+    <div class="lightbox-footer">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+      <p id="lightboxCounter" class="lightbox-counter"></p>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
