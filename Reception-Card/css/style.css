@@ -1821,6 +1821,7 @@ body.is-cover-active {
 .stagger-item.is-revealed {
   opacity: 1;
   transform: translateY(0);
+  justify-content: center;
 }
 
 /* ==========================================================================
