@@ -3,33 +3,709 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reception Invitation — Starter</title>
+  <title>Wedding Reception | Akshay &amp; Vaishnavi Kahlorkar</title>
 
-  <!-- Google Fonts: Elegant Luxury Serif & Clean Sans-Serif -->
+  <!-- Google Fonts: Luxury Editorial Serif & Clean Modern Sans-Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <!-- Main Reception Starter Shell (To be expanded in Reception-Card build stage) -->
-  <main class="reception-starter">
-    <section class="starter-card" aria-label="Reception Website Starter">
-      <p class="starter-tag">Modern Luxury Indian Reception</p>
-      <h1 class="starter-title">[ Bride Name ] Khalorkar &amp; [ Groom Name ]</h1>
-      <p class="starter-subtitle">
-        Foundation files ready. The Reception-Card opening screen, event details, gallery,
-        and map will be built after the Wedding-Card is finalized.
-      </p>
-      <button type="button" id="statusCheckBtn" class="starter-btn">
-        Verify Starter Script
+<body class="is-cover-active">
+  <!-- Non-intrusive Toast Notification -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Audio Element (Place audio track at Reception-Card/assets/audio/reception-music.mp3) -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/audio/reception-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ======================================================================
+       STAGE 0: PREMIUM 3D HEART-FORMATION INVITATION COVER
+       ====================================================================== -->
+  <section id="invitationCover" class="cover-stage" aria-label="Wedding Reception Cover">
+    <div class="cover-top-utility">
+      <span class="cover-top-tag">Wedding Reception</span>
+      <button
+        type="button"
+        class="music-pill"
+        data-music-toggle
+        aria-pressed="false"
+        aria-label="Play or pause reception background music"
+      >
+        <span class="music-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span data-music-label>Music: Off</span>
       </button>
-      <p id="statusMessage" class="starter-status" aria-live="polite"></p>
+    </div>
+
+    <div class="cover-perspective-wrap">
+      <div id="coverCard" class="cover-card" data-state="closed">
+        <!-- Inner Warm Golden Radiance (Revealed as the two 3D doors unfold) -->
+        <div class="cover-inner-glow" aria-hidden="true">
+          <div class="cover-inner-crest">
+            <span>A &amp; V</span>
+          </div>
+        </div>
+
+        <!-- Two-Panel 3D Unfolding Doors -->
+        <div class="cover-doors" aria-hidden="true">
+          <div class="cover-door cover-door-left">
+            <div class="door-double-border"></div>
+          </div>
+          <div class="cover-door cover-door-right">
+            <div class="door-double-border"></div>
+          </div>
+        </div>
+
+        <!-- Centered Front Cover Content: Heart Stroke Animation + Titles + CTA -->
+        <div class="cover-front-content" id="coverFrontContent">
+          <div class="cover-double-frame">
+            <!-- Small Refined Decorative Gold Motif -->
+            <div class="cover-top-motif" aria-hidden="true">
+              <svg viewBox="0 0 120 20" fill="none">
+                <path d="M6 10H46" stroke="url(#coverGoldGrad)" stroke-width="1.3" />
+                <path d="M74 10H114" stroke="url(#coverGoldGrad)" stroke-width="1.3" />
+                <polygon points="60,3 67,10 60,17 53,10" stroke="url(#coverGoldGrad)" stroke-width="1.3" fill="rgba(214,184,117,0.22)" />
+                <defs>
+                  <linearGradient id="coverGoldGrad" x1="6" y1="3" x2="114" y2="17" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#B99A58" />
+                    <stop offset="50%" stop-color="#F6E9C9" />
+                    <stop offset="100%" stop-color="#B99A58" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Heart Formation SVG (Two symmetric glowing champagne-gold strokes) -->
+            <div class="heart-formation-wrap" aria-hidden="true">
+              <svg class="heart-svg" viewBox="0 0 180 156" fill="none">
+                <defs>
+                  <linearGradient id="heartGoldStroke" x1="15" y1="15" x2="165" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A68642" />
+                    <stop offset="30%" stop-color="#F7E9C8" />
+                    <stop offset="60%" stop-color="#D6B875" />
+                    <stop offset="100%" stop-color="#B99A58" />
+                  </linearGradient>
+                  <linearGradient id="heartShineGrad" x1="0" y1="0" x2="180" y2="156" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFEFC" stop-opacity="0" />
+                    <stop offset="45%" stop-color="#FFFEFC" stop-opacity="0.95" />
+                    <stop offset="55%" stop-color="#F6E9C9" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#FFFEFC" stop-opacity="0" />
+                  </linearGradient>
+                  <filter id="heartGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="2.4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Faint Pearl Guide Track -->
+                <path
+                  d="M90 42 C90 22, 62 14, 42 26 C20 40, 22 72, 48 98 C64 114, 80 128, 90 140 C100 128, 116 114, 132 98 C158 72, 160 40, 138 26 C118 14, 90 22, 90 42 Z"
+                  stroke="rgba(185, 154, 88, 0.16)"
+                  stroke-width="1.5"
+                />
+
+                <!-- Left & Right Symmetric Strokes Forming the Heart -->
+                <path
+                  class="heart-stroke heart-stroke-left"
+                  filter="url(#heartGlow)"
+                  d="M90 42 C90 22, 62 14, 42 26 C20 40, 22 72, 48 98 C64 114, 80 128, 90 140"
+                  stroke="url(#heartGoldStroke)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="heart-stroke heart-stroke-right"
+                  filter="url(#heartGlow)"
+                  d="M90 42 C90 22, 118 14, 138 26 C160 40, 158 72, 132 98 C116 114, 100 128, 90 140"
+                  stroke="url(#heartGoldStroke)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+
+                <!-- Travelling Golden Shine Pulse Along Heart Outline -->
+                <path
+                  class="heart-shine-travel"
+                  d="M90 42 C90 22, 62 14, 42 26 C20 40, 22 72, 48 98 C64 114, 80 128, 90 140 C100 128, 116 114, 132 98 C158 72, 160 40, 138 26 C118 14, 90 22, 90 42 Z"
+                  stroke="url(#heartShineGrad)"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <!-- Revealed After Heart Completes -->
+            <div class="cover-reveal-details">
+              <h1 class="cover-couple-title metallic-gold-text">
+                AKSHAY &amp; VAISHNAVI
+              </h1>
+              <p class="cover-reception-subtitle">WEDDING RECEPTION</p>
+
+              <button type="button" id="openCoverBtn" class="btn-gold-primary btn-metallic-shine">
+                Open Invitation
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MINIMAL EDITORIAL STICKY NAVIGATION
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader" hidden>
+    <nav class="site-nav" aria-label="Reception Navigation">
+      <a href="#hero-rings" class="brand-mark">
+        <span class="brand-monogram">A &amp; V</span>
+        <span class="brand-sub">19 · 12 · 2026</span>
+      </a>
+
+      <ul id="navLinksList" class="nav-links">
+        <li><a href="#family-invitation">Invitation</a></li>
+        <li><a href="#couple-section">The Couple</a></li>
+        <li><a href="#countdown-section">Countdown</a></li>
+        <li><a href="#details-section">Details</a></li>
+        <li><a href="#venue-section">Venue</a></li>
+        <li><a href="#closing-section">Regards</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="replayCoverNavBtn"
+          class="replay-cover-pill"
+          aria-label="Replay invitation cover opening"
+        >
+          Replay Cover
+        </button>
+
+        <button
+          type="button"
+          id="musicToggleBtn"
+          class="music-pill"
+          data-music-toggle
+          aria-pressed="false"
+          aria-label="Play or pause reception background music"
+        >
+          <span class="music-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span id="musicLabel" data-music-label>Music: Off</span>
+        </button>
+
+        <button
+          type="button"
+          id="navMenuToggle"
+          class="nav-menu-toggle"
+          aria-expanded="false"
+          aria-controls="navLinksList"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="receptionExperience" class="reception-experience" hidden>
+    <!-- ====================================================================
+         SECTION A: HERO — INTERLOCKING GOLDEN RINGS ANIMATION
+         (Starts ONLY after cover finishes opening)
+         ==================================================================== -->
+    <section id="hero-rings" class="hero-section" aria-label="Wedding Reception Opening">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <!-- Interlocking Champagne-Gold Wedding Rings (Dual-layer SVG for true over/under weave) -->
+        <div id="ringsShowcase" class="rings-stage" aria-hidden="true">
+          <svg class="rings-svg" viewBox="0 0 360 210" fill="none">
+            <defs>
+              <!-- Brushed Champagne Gold Metallic Gradient -->
+              <linearGradient id="goldBandA" x1="40" y1="30" x2="210" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9A7C40" />
+                <stop offset="22%" stop-color="#F6E9C9" />
+                <stop offset="48%" stop-color="#D6B875" />
+                <stop offset="76%" stop-color="#B99A58" />
+                <stop offset="100%" stop-color="#F1DFB4" />
+              </linearGradient>
+
+              <linearGradient id="goldBandB" x1="150" y1="30" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F1DFB4" />
+                <stop offset="28%" stop-color="#B99A58" />
+                <stop offset="52%" stop-color="#FAF0D8" />
+                <stop offset="78%" stop-color="#D6B875" />
+                <stop offset="100%" stop-color="#9A7C40" />
+              </linearGradient>
+
+              <linearGradient id="goldHighlight" x1="0" y1="0" x2="360" y2="210" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFEFC" stop-opacity="0.9" />
+                <stop offset="50%" stop-color="#D6B875" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#FFFEFC" stop-opacity="0.85" />
+              </linearGradient>
+
+              <filter id="ringSoftShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#292722" flood-opacity="0.14" />
+              </filter>
+
+              <!-- Clip top-right crossing arc so Ring A passes OVER Ring B at the top and UNDER at the bottom -->
+              <clipPath id="interlockTopArc">
+                <rect x="130" y="18" width="100" height="86" />
+              </clipPath>
+            </defs>
+
+            <!-- Soft Champagne Floor Ellipse Shadow -->
+            <ellipse cx="180" cy="182" rx="108" ry="12" fill="rgba(185, 154, 88, 0.16)" />
+
+            <!-- Left Ring (Groom's Band) -->
+            <g class="ring-group ring-left" filter="url(#ringSoftShadow)">
+              <circle cx="144" cy="105" r="64" stroke="url(#goldBandA)" stroke-width="11" />
+              <circle cx="144" cy="105" r="68.5" stroke="url(#goldHighlight)" stroke-width="1.2" />
+              <circle cx="144" cy="105" r="59.5" stroke="#9A7C40" stroke-width="1" stroke-opacity="0.55" />
+            </g>
+
+            <!-- Right Ring (Bride's Band with subtle Diamond Solitaire Crest) -->
+            <g class="ring-group ring-right" filter="url(#ringSoftShadow)">
+              <circle cx="216" cy="105" r="64" stroke="url(#goldBandB)" stroke-width="11" />
+              <circle cx="216" cy="105" r="68.5" stroke="url(#goldHighlight)" stroke-width="1.2" />
+              <circle cx="216" cy="105" r="59.5" stroke="#9A7C40" stroke-width="1" stroke-opacity="0.55" />
+              <!-- Subtle Faceted Solitaire Accent -->
+              <polygon points="216,28 225,38 216,45 207,38" fill="#FFFEFC" stroke="#B99A58" stroke-width="1.2" />
+              <line x1="207" y1="38" x2="225" y2="38" stroke="#D6B875" stroke-width="0.9" />
+            </g>
+
+            <!-- Foreground Crossing Arc of Left Ring (Creates true physical interlock) -->
+            <g class="ring-group ring-left ring-interlock-overlay" clip-path="url(#interlockTopArc)">
+              <circle cx="144" cy="105" r="64" stroke="url(#goldBandA)" stroke-width="11" />
+              <circle cx="144" cy="105" r="68.5" stroke="url(#goldHighlight)" stroke-width="1.2" />
+              <circle cx="144" cy="105" r="59.5" stroke="#9A7C40" stroke-width="1" stroke-opacity="0.55" />
+            </g>
+
+            <!-- Subtle Sparkle Glint at Interlock -->
+            <g class="ring-glint">
+              <path d="M180 54L182.2 61.8L190 64L182.2 66.2L180 74L177.8 66.2L170 64L177.8 61.8L180 54Z" fill="#FFFEFC" />
+            </g>
+          </svg>
+
+          <!-- Subtle Diagonal Metallic Light Sweep -->
+          <div class="rings-light-sweep"></div>
+        </div>
+
+        <p class="hero-kicker hero-stagger" style="--hero-delay: 0.95s;">
+          Together Forever
+        </p>
+
+        <h2 class="hero-names hero-stagger light-sweep-heading" style="--hero-delay: 1.1s;">
+          <span>AKSHAY</span>
+          <span class="hero-amp">&amp;</span>
+          <span>VAISHNAVI</span>
+        </h2>
+
+        <div class="hero-hairline hero-stagger" style="--hero-delay: 1.25s;" aria-hidden="true"></div>
+
+        <p class="hero-event-label hero-stagger" style="--hero-delay: 1.35s;">
+          WEDDING RECEPTION
+        </p>
+
+        <p class="hero-date-label hero-stagger" style="--hero-delay: 1.45s;">
+          Saturday, 19 December 2026
+        </p>
+
+        <div class="hero-actions hero-stagger" style="--hero-delay: 1.55s;">
+          <a href="#family-invitation" id="exploreInvitationBtn" class="btn-gold-primary btn-metallic-shine">
+            Explore Invitation
+          </a>
+          <button type="button" id="replayRingsBtn" class="btn-champagne-ghost" aria-label="Replay golden rings opening animation">
+            Replay Rings
+          </button>
+          <button type="button" id="replayCoverHeroBtn" class="btn-champagne-ghost" aria-label="Replay invitation cover opening">
+            Replay Cover
+          </button>
+        </div>
+      </div>
     </section>
+
+    <!-- ====================================================================
+         SECTION B: FAMILY INVITATION & INVOCATION
+         ==================================================================== -->
+    <section id="family-invitation" class="editorial-section invitation-panel-section">
+      <div class="container">
+        <article class="ivory-editorial-panel reveal-on-scroll" data-reveal-group>
+          <div class="panel-hairline-inner">
+            <div class="invocation-stack stagger-item" style="--stagger: 0;">
+              <p class="invocation-text">|| Shree Ganeshay Namah ||</p>
+              <p class="invocation-text">|| Shree Gajanan Maharaj Prasanna ||</p>
+            </div>
+
+            <div class="gold-line-divider reveal-line" aria-hidden="true">
+              <span></span>
+              <span class="diamond-dot"></span>
+              <span></span>
+            </div>
+
+            <p class="section-kicker stagger-item" style="--stagger: 1;">The Honour of Your Presence</p>
+            <h2 class="editorial-heading stagger-item" style="--stagger: 2;">WEDDING RECEPTION</h2>
+
+            <p class="invitation-copy stagger-item" style="--stagger: 3;">
+              Pachghare Family cordially invites you to celebrate the Wedding Reception of
+            </p>
+
+            <div class="invitation-couple-summary stagger-item" style="--stagger: 4;">
+              <div class="summary-person">
+                <span class="summary-name">AKSHAY</span>
+                <span class="summary-parents">Son of Smt. Surekha &amp; Shri. Rajendra Pachghare</span>
+              </div>
+
+              <span class="summary-amp" aria-hidden="true">&amp;</span>
+
+              <div class="summary-person">
+                <span class="summary-name">VAISHNAVI</span>
+                <span class="summary-parents">Daughter of Smt. Vidhya &amp; Late Shri. Chandrashekar Kahlorkar</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION C: THE COUPLE (Two Editorial Portrait Frames)
+         ==================================================================== -->
+    <section id="couple-section" class="editorial-section couple-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll" data-reveal-group>
+          <p class="section-kicker stagger-item" style="--stagger: 0;">A Union of Two Families</p>
+          <h2 class="section-title stagger-item" style="--stagger: 1;">The Couple</h2>
+          <div class="gold-line-divider reveal-line" aria-hidden="true">
+            <span></span>
+            <span class="diamond-dot"></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="couple-editorial-grid" data-reveal-group>
+          <!-- Groom Portrait Card -->
+          <article class="portrait-card reveal-on-scroll stagger-item" style="--stagger: 0;">
+            <div class="portrait-frame-outer">
+              <!-- Owner: optional photo at Reception-Card/assets/images/groom-portrait.jpg -->
+              <div class="portrait-media" data-photo-slot="groom">
+                <img
+                  src="assets/images/groom-portrait.jpg"
+                  alt="Portrait of Akshay Pachghare"
+                  class="slot-image"
+                />
+                <div class="portrait-placeholder-art">
+                  <svg class="portrait-crest-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="60" r="54" stroke="#D6B875" stroke-width="1" stroke-dasharray="3 4" />
+                    <circle cx="60" cy="60" r="46" stroke="#B99A58" stroke-width="1.2" />
+                    <text x="60" y="70" text-anchor="middle" fill="#292722" font-family="Cormorant Garamond, serif" font-size="34" font-weight="600">A</text>
+                  </svg>
+                  <span class="placeholder-monogram-caption">Akshay Pachghare</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="portrait-caption">
+              <span class="person-role">The Groom</span>
+              <h3 class="person-title">AKSHAY</h3>
+              <p class="person-lineage">Son of Smt. Surekha &amp; Shri. Rajendra Pachghare</p>
+            </div>
+          </article>
+
+          <!-- Center Editorial Divider -->
+          <div class="couple-mid-ornament reveal-on-scroll stagger-item" style="--stagger: 1;" aria-hidden="true">
+            <span class="mid-line"></span>
+            <span class="mid-amp">&amp;</span>
+            <span class="mid-line"></span>
+          </div>
+
+          <!-- Bride Portrait Card -->
+          <article class="portrait-card reveal-on-scroll stagger-item" style="--stagger: 2;">
+            <div class="portrait-frame-outer">
+              <!-- Owner: optional photo at Reception-Card/assets/images/bride-portrait.jpg -->
+              <div class="portrait-media" data-photo-slot="bride">
+                <img
+                  src="assets/images/bride-portrait.jpg"
+                  alt="Portrait of Vaishnavi Kahlorkar"
+                  class="slot-image"
+                />
+                <div class="portrait-placeholder-art">
+                  <svg class="portrait-crest-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="60" r="54" stroke="#D6B875" stroke-width="1" stroke-dasharray="3 4" />
+                    <circle cx="60" cy="60" r="46" stroke="#B99A58" stroke-width="1.2" />
+                    <text x="60" y="70" text-anchor="middle" fill="#292722" font-family="Cormorant Garamond, serif" font-size="34" font-weight="600">V</text>
+                  </svg>
+                  <span class="placeholder-monogram-caption">Vaishnavi Kahlorkar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="portrait-caption">
+              <span class="person-role">The Bride</span>
+              <h3 class="person-title">VAISHNAVI</h3>
+              <p class="person-lineage">Daughter of Smt. Vidhya &amp; Late Shri. Chandrashekar Kahlorkar</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION D: MODERN CIRCULAR COUNTDOWN (19 Dec 2026, 7:00 PM IST)
+         ==================================================================== -->
+    <section id="countdown-section" class="editorial-section countdown-section">
+      <div class="container">
+        <div class="countdown-wrapper reveal-on-scroll" data-reveal-group>
+          <p class="section-kicker stagger-item" style="--stagger: 0;">Counting Every Moment</p>
+          <h2 class="section-title stagger-item" style="--stagger: 1;">Until the Celebration</h2>
+          <p class="countdown-meta stagger-item" style="--stagger: 2;">
+            Saturday, 19 December 2026 &nbsp;·&nbsp; 7:00 PM IST
+          </p>
+
+          <div class="countdown-rings-grid" role="timer" aria-live="off">
+            <!-- Days Ring -->
+            <div class="cd-ring-card stagger-item" style="--stagger: 2;">
+              <div class="cd-ring-visual">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="cd-track" cx="60" cy="60" r="52" />
+                  <circle class="cd-progress" id="ringDays" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="cd-number" id="cdDays">00</span>
+              </div>
+              <span class="cd-unit">Days</span>
+            </div>
+
+            <!-- Hours Ring -->
+            <div class="cd-ring-card stagger-item" style="--stagger: 3;">
+              <div class="cd-ring-visual">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="cd-track" cx="60" cy="60" r="52" />
+                  <circle class="cd-progress" id="ringHours" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="cd-number" id="cdHours">00</span>
+              </div>
+              <span class="cd-unit">Hours</span>
+            </div>
+
+            <!-- Minutes Ring -->
+            <div class="cd-ring-card stagger-item" style="--stagger: 4;">
+              <div class="cd-ring-visual">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="cd-track" cx="60" cy="60" r="52" />
+                  <circle class="cd-progress" id="ringMinutes" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="cd-number" id="cdMinutes">00</span>
+              </div>
+              <span class="cd-unit">Minutes</span>
+            </div>
+
+            <!-- Seconds Ring -->
+            <div class="cd-ring-card stagger-item" style="--stagger: 5;">
+              <div class="cd-ring-visual">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="cd-track" cx="60" cy="60" r="52" />
+                  <circle class="cd-progress" id="ringSeconds" cx="60" cy="60" r="52" />
+                </svg>
+                <span class="cd-number" id="cdSeconds">00</span>
+              </div>
+              <span class="cd-unit">Seconds</span>
+            </div>
+          </div>
+
+          <p id="countdownStatus" class="countdown-status stagger-item" style="--stagger: 6;">
+            Looking forward to welcoming you at Kisna Lawn, Amravati
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION E: RECEPTION DETAILS (Three Visually Distinct Cards)
+         ==================================================================== -->
+    <section id="details-section" class="editorial-section details-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll" data-reveal-group>
+          <p class="section-kicker stagger-item" style="--stagger: 0;">When &amp; Where</p>
+          <h2 class="section-title stagger-item" style="--stagger: 1;">Reception Details</h2>
+          <div class="gold-line-divider reveal-line" aria-hidden="true">
+            <span></span>
+            <span class="diamond-dot"></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="details-trio-grid" data-reveal-group>
+          <!-- Card 1: Date (Pearl White) -->
+          <article class="detail-card detail-card--date reveal-on-scroll stagger-item" style="--stagger: 0;">
+            <div class="detail-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect x="5" y="7" width="26" height="24" rx="4" stroke="#B99A58" stroke-width="1.5" />
+                <line x1="5" y1="14" x2="31" y2="14" stroke="#B99A58" stroke-width="1.3" />
+                <line x1="12" y1="4" x2="12" y2="9" stroke="#B99A58" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="24" y1="4" x2="24" y2="9" stroke="#B99A58" stroke-width="1.5" stroke-linecap="round" />
+                <circle cx="18" cy="22" r="2.2" fill="#B99A58" />
+              </svg>
+            </div>
+            <span class="detail-label">Date</span>
+            <h3 class="detail-value">Saturday, 19 December 2026</h3>
+            <p class="detail-note">An Evening Reception Celebration</p>
+          </article>
+
+          <!-- Card 2: Time (Warm Ivory) -->
+          <article class="detail-card detail-card--time reveal-on-scroll stagger-item" style="--stagger: 1;">
+            <div class="detail-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" stroke="#B99A58" stroke-width="1.5" />
+                <path d="M18 10V18L23 21" stroke="#B99A58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="detail-label">Time</span>
+            <h3 class="detail-value">7:00 PM – 10:00 PM</h3>
+            <p class="detail-note">Dinner &amp; Blessings</p>
+          </article>
+
+          <!-- Card 3: Venue (Soft Cream) -->
+          <article class="detail-card detail-card--venue reveal-on-scroll stagger-item" style="--stagger: 2;">
+            <div class="detail-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M18 5C12.4772 5 8 9.47715 8 15C8 22.5 18 31 18 31C18 31 28 22.5 28 15C28 9.47715 23.5228 5 18 5Z" stroke="#B99A58" stroke-width="1.5" />
+                <circle cx="18" cy="15" r="3.5" stroke="#B99A58" stroke-width="1.5" />
+              </svg>
+            </div>
+            <span class="detail-label">Venue</span>
+            <h3 class="detail-value">Kisna Lawn</h3>
+            <p class="detail-note">Old Bypass, MIDC, Amravati</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION F: VENUE & LOCATION PANEL
+         ==================================================================== -->
+    <section id="venue-section" class="editorial-section venue-section">
+      <div class="container">
+        <div class="venue-panel reveal-on-scroll" data-reveal-group>
+          <div class="venue-info-side">
+            <p class="section-kicker stagger-item" style="--stagger: 0;">Location &amp; Directions</p>
+            <h2 class="venue-heading stagger-item" style="--stagger: 1;">Kisna Lawn</h2>
+            <p class="venue-address stagger-item" id="venueAddressText" style="--stagger: 2;">
+              In front of Laali Imperial, Old Bypass, MIDC, Amravati.
+            </p>
+            <p class="venue-schedule-line stagger-item" style="--stagger: 3;">
+              Saturday, 19 December 2026 · 7:00 PM – 10:00 PM
+            </p>
+
+            <div class="venue-actions stagger-item" style="--stagger: 4;">
+              <a
+                id="getDirectionsBtn"
+                href="https://www.google.com/maps/search/?api=1&query=Kisna+Lawn+In+front+of+Laali+Imperial+Old+Bypass+MIDC+Amravati"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold-primary"
+              >
+                Get Directions
+              </a>
+
+              <button type="button" id="copyAddressBtn" class="btn-champagne-outline">
+                Copy Address
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Ivory & Champagne Location Map Card -->
+          <div class="venue-map-side stagger-item" style="--stagger: 3;">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Kisna+Lawn+In+front+of+Laali+Imperial+Old+Bypass+MIDC+Amravati"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-map-card"
+              aria-label="Get directions to Kisna Lawn, In front of Laali Imperial, Old Bypass, MIDC, Amravati"
+            >
+              <svg class="editorial-map-svg" viewBox="0 0 420 270" fill="none" aria-hidden="true">
+                <rect width="420" height="270" fill="#F8F5EE" />
+                <path d="M0 54H420M0 108H420M0 162H420M0 216H420" stroke="rgba(185,154,88,0.18)" stroke-width="1" />
+                <path d="M84 0V270M168 0V270M252 0V270M336 0V270" stroke="rgba(185,154,88,0.18)" stroke-width="1" />
+                <!-- Old Bypass Route Line -->
+                <path d="M24 210C125 180 230 130 396 66" stroke="rgba(214,184,117,0.55)" stroke-width="10" stroke-linecap="round" />
+                <path d="M24 210C125 180 230 130 396 66" stroke="#B99A58" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round" />
+                <!-- Laali Imperial Reference Pill -->
+                <rect x="86" y="168" width="154" height="24" rx="12" fill="#FFFEFC" stroke="#D6B875" />
+                <text x="163" y="184" text-anchor="middle" fill="#292722" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="500">In front of Laali Imperial</text>
+                <!-- Kisna Lawn Pin -->
+                <circle cx="258" cy="112" r="28" fill="rgba(214,184,117,0.22)" />
+                <circle cx="258" cy="112" r="18" fill="rgba(185,154,88,0.28)" />
+                <path d="M258 80C247.5 80 239 88.5 239 99C239 113 258 130 258 130C258 130 277 113 277 99C277 88.5 268.5 80 258 80Z" fill="#B99A58" stroke="#FFFEFC" stroke-width="2" />
+                <circle cx="258" cy="99" r="5.5" fill="#FFFEFC" />
+                <text x="210" y="248" text-anchor="middle" fill="#81786B" font-family="Montserrat, sans-serif" font-size="9.5" letter-spacing="1.4">OLD BYPASS, MIDC, AMRAVATI</text>
+              </svg>
+
+              <div class="editorial-map-footer">
+                <span>Kisna Lawn · Amravati</span>
+                <span>Open Google Maps &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION G: CLOSING MESSAGE, FAMILY REGARDS & GOLDEN RINGS MOTIF
+         ==================================================================== -->
+    <footer id="closing-section" class="editorial-section closing-section">
+      <div class="container">
+        <div class="closing-panel reveal-on-scroll" data-reveal-group>
+          <!-- Subtle Final Golden Rings Motif -->
+          <div class="closing-rings-motif stagger-item" style="--stagger: 0;" aria-hidden="true">
+            <svg viewBox="0 0 110 64" fill="none">
+              <circle cx="42" cy="32" r="22" stroke="#B99A58" stroke-width="2.2" />
+              <circle cx="68" cy="32" r="22" stroke="#D6B875" stroke-width="2.2" />
+              <path d="M55 15A22 22 0 0 1 64 32" stroke="#B99A58" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <blockquote class="closing-quote stagger-item" style="--stagger: 1;">
+            &ldquo;Your esteemed presence and blessings will make this celebration truly memorable.&rdquo;
+          </blockquote>
+
+          <div class="gold-line-divider reveal-line" aria-hidden="true">
+            <span></span>
+            <span class="diamond-dot"></span>
+            <span></span>
+          </div>
+
+          <div class="regards-block stagger-item" style="--stagger: 2;">
+            <p class="regards-label">With Regards,</p>
+            <p class="regards-name">Surekha &amp; Rajendra Pachghare</p>
+            <p class="regards-name">Aditya Rajendra Pachghare</p>
+            <p class="regards-address">Sanskruti, Namuna 4, Amravati.</p>
+          </div>
+
+          <div class="closing-actions stagger-item" style="--stagger: 3;">
+            <a href="#hero-rings" id="backToTopBtn" class="btn-champagne-outline">Back to Top</a>
+            <button type="button" id="replayCoverFooterBtn" class="btn-champagne-outline">
+              Replay Cover
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
   </main>
 
   <script src="js/main.js" defer></script>
