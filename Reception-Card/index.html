@@ -51,7 +51,14 @@
         <!-- Inner Warm Golden Radiance (Revealed as the two 3D doors unfold) -->
         <div class="cover-inner-glow" aria-hidden="true">
           <div class="cover-inner-crest">
-            <span>A &amp; V</span>
+            <img
+              src="../Wedding-Card/assets/VandALogo.png"
+              alt=""
+              class="va-logo va-logo--crest"
+              width="828"
+              height="900"
+              decoding="async"
+            />
           </div>
         </div>
 
@@ -147,6 +154,14 @@
 
             <!-- Revealed After Heart Completes -->
             <div class="cover-reveal-details">
+              <img
+                src="../Wedding-Card/assets/VandALogo.png"
+                alt="Vaishnavi and Akshay monogram logo"
+                class="va-logo va-logo--cover"
+                width="828"
+                height="900"
+                decoding="async"
+              />
               <h1 class="cover-couple-title metallic-gold-text">
                 AKSHAY &amp; VAISHNAVI
               </h1>
@@ -167,8 +182,16 @@
        ====================================================================== -->
   <header class="site-header" id="siteHeader" hidden>
     <nav class="site-nav" aria-label="Reception Navigation">
-      <a href="#hero-rings" class="brand-mark">
-        <span class="brand-monogram">A &amp; V</span>
+      <a href="#hero-rings" class="brand-mark" aria-label="Akshay and Vaishnavi Reception Home">
+        <img
+          src="../Wedding-Card/assets/VandALogo.png"
+          alt=""
+          class="va-logo va-logo--nav"
+          width="828"
+          height="900"
+          decoding="async"
+          aria-hidden="true"
+        />
         <span class="brand-sub">19 · 12 · 2026</span>
       </a>
 
@@ -402,12 +425,17 @@
           <!-- Groom Portrait Card -->
           <article class="portrait-card reveal-on-scroll stagger-item" style="--stagger: 0;">
             <div class="portrait-frame-outer">
-              <!-- Owner: optional photo at Reception-Card/assets/images/groom-portrait.jpg -->
+              <!-- Groom portrait from shared Wedding-Card/assets/web/ -->
               <div class="portrait-media" data-photo-slot="groom">
                 <img
-                  src="assets/images/groom-portrait.jpg"
+                  src="../Wedding-Card/assets/web/Groom-640.webp"
                   alt="Portrait of Akshay Pachghare"
                   class="slot-image"
+                  width="640"
+                  height="960"
+                  loading="eager"
+                  decoding="async"
+                  style="--img-pos: 50% 22%;"
                 />
                 <div class="portrait-placeholder-art">
                   <svg class="portrait-crest-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
@@ -427,22 +455,35 @@
             </div>
           </article>
 
-          <!-- Center Editorial Divider -->
+          <!-- Center Editorial Divider with VA Monogram Logo -->
           <div class="couple-mid-ornament reveal-on-scroll stagger-item" style="--stagger: 1;" aria-hidden="true">
             <span class="mid-line"></span>
-            <span class="mid-amp">&amp;</span>
+            <img
+              src="../Wedding-Card/assets/VandALogo.png"
+              alt=""
+              class="va-logo va-logo--couple"
+              width="828"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
             <span class="mid-line"></span>
           </div>
 
           <!-- Bride Portrait Card -->
           <article class="portrait-card reveal-on-scroll stagger-item" style="--stagger: 2;">
             <div class="portrait-frame-outer">
-              <!-- Owner: optional photo at Reception-Card/assets/images/bride-portrait.jpg -->
+              <!-- Bride portrait from shared Wedding-Card/assets/web/ -->
               <div class="portrait-media" data-photo-slot="bride">
                 <img
-                  src="assets/images/bride-portrait.jpg"
+                  src="../Wedding-Card/assets/web/Bride-640.webp"
                   alt="Portrait of Vaishnavi Kahlorkar"
                   class="slot-image"
+                  width="640"
+                  height="960"
+                  loading="eager"
+                  decoding="async"
+                  style="--img-pos: 50% 26%;"
                 />
                 <div class="portrait-placeholder-art">
                   <svg class="portrait-crest-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
@@ -628,38 +669,32 @@
             </div>
           </div>
 
-          <!-- Clean Ivory & Champagne Location Map Card -->
+          <!-- Embedded Google Map Card -->
           <div class="venue-map-side stagger-item" style="--stagger: 3;">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Kisna+Lawn+In+front+of+Laali+Imperial+Old+Bypass+MIDC+Amravati"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="editorial-map-card"
-              aria-label="Get directions to Kisna Lawn, In front of Laali Imperial, Old Bypass, MIDC, Amravati"
-            >
-              <svg class="editorial-map-svg" viewBox="0 0 420 270" fill="none" aria-hidden="true">
-                <rect width="420" height="270" fill="#F8F5EE" />
-                <path d="M0 54H420M0 108H420M0 162H420M0 216H420" stroke="rgba(185,154,88,0.18)" stroke-width="1" />
-                <path d="M84 0V270M168 0V270M252 0V270M336 0V270" stroke="rgba(185,154,88,0.18)" stroke-width="1" />
-                <!-- Old Bypass Route Line -->
-                <path d="M24 210C125 180 230 130 396 66" stroke="rgba(214,184,117,0.55)" stroke-width="10" stroke-linecap="round" />
-                <path d="M24 210C125 180 230 130 396 66" stroke="#B99A58" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round" />
-                <!-- Laali Imperial Reference Pill -->
-                <rect x="86" y="168" width="154" height="24" rx="12" fill="#FFFEFC" stroke="#D6B875" />
-                <text x="163" y="184" text-anchor="middle" fill="#292722" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="500">In front of Laali Imperial</text>
-                <!-- Kisna Lawn Pin -->
-                <circle cx="258" cy="112" r="28" fill="rgba(214,184,117,0.22)" />
-                <circle cx="258" cy="112" r="18" fill="rgba(185,154,88,0.28)" />
-                <path d="M258 80C247.5 80 239 88.5 239 99C239 113 258 130 258 130C258 130 277 113 277 99C277 88.5 268.5 80 258 80Z" fill="#B99A58" stroke="#FFFEFC" stroke-width="2" />
-                <circle cx="258" cy="99" r="5.5" fill="#FFFEFC" />
-                <text x="210" y="248" text-anchor="middle" fill="#81786B" font-family="Montserrat, sans-serif" font-size="9.5" letter-spacing="1.4">OLD BYPASS, MIDC, AMRAVATI</text>
-              </svg>
-
+            <div class="editorial-map-card">
+              <div class="editorial-map-media">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3727.941079601629!2d77.74686669678958!3d20.874425000000013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd6a518f8e0aaed%3A0x8d9f4f82286f09dd!2sKisna%20Resort%2C%20Marriage%20hall%20and%20Lawn!5e0!3m2!1sen!2sin!4v1796668262496!5m2!1sen!2sin"
+                  title="Google Map showing Kisna Resort, Marriage hall and Lawn, Amravati"
+                  width="600"
+                  height="450"
+                  class="editorial-map-iframe"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
               <div class="editorial-map-footer">
                 <span>Kisna Lawn · Amravati</span>
-                <span>Open Google Maps &rarr;</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Kisna+Resort+Marriage+hall+and+Lawn+Old+Bypass+MIDC+Amravati"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Google Maps &rarr;
+                </a>
               </div>
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -671,14 +706,16 @@
     <footer id="closing-section" class="editorial-section closing-section">
       <div class="container">
         <div class="closing-panel reveal-on-scroll" data-reveal-group>
-          <!-- Subtle Final Golden Rings Motif -->
-          <div class="closing-rings-motif stagger-item" style="--stagger: 0;" aria-hidden="true">
-            <svg viewBox="0 0 110 64" fill="none">
-              <circle cx="42" cy="32" r="22" stroke="#B99A58" stroke-width="2.2" />
-              <circle cx="68" cy="32" r="22" stroke="#D6B875" stroke-width="2.2" />
-              <path d="M55 15A22 22 0 0 1 64 32" stroke="#B99A58" stroke-width="2.4" stroke-linecap="round" />
-            </svg>
-          </div>
+          <img
+            src="../Wedding-Card/assets/VandALogo.png"
+            alt="Vaishnavi and Akshay monogram logo"
+            class="va-logo va-logo--closing stagger-item"
+            style="--stagger: 0;"
+            width="828"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
 
           <blockquote class="closing-quote stagger-item" style="--stagger: 1;">
             &ldquo;Your esteemed presence and blessings will make this celebration truly memorable.&rdquo;
