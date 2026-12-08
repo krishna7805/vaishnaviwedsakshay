@@ -315,6 +315,31 @@ function initMusicControl(showToast) {
     }, stepMs);
   };
 
+  let startPromise = null;
+
+  const startMusic = async (showFailure = true) => {
+    if (isPlaying) return true;
+    if (startPromise) return startPromise;
+
+    startPromise = (async () => {
+      try {
+        bgMusic.volume = 0;
+        await bgMusic.play();
+        updateMusicUI(true);
+        fadeVolumeTo(targetVolume, 1200);
+        return true;
+      } catch {
+        updateMusicUI(false);
+        if (showFailure) showToast("Reception music will be available soon.");
+        return false;
+      } finally {
+        startPromise = null;
+      }
+    })();
+
+    return startPromise;
+  };
+
   const handleToggle = async () => {
     if (isPlaying) {
       updateMusicUI(false);
@@ -324,20 +349,20 @@ function initMusicControl(showToast) {
       return;
     }
 
-    try {
-      bgMusic.volume = 0;
-      await bgMusic.play();
-      updateMusicUI(true);
-      fadeVolumeTo(targetVolume, 1200);
-    } catch {
-      updateMusicUI(false);
-      showToast("Reception music will be available soon.");
-    }
+    await startMusic(true);
   };
 
   toggleButtons.forEach((btn) => {
     btn.addEventListener("click", handleToggle);
   });
+
+  // Try autoplay where the browser allows it. Most browsers require a guest
+  // gesture first, so start on the first non-toggle interaction as a fallback.
+  void startMusic(false);
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("[data-music-toggle]")) return;
+    if (!isPlaying) void startMusic(false);
+  }, { once: true });
 }
 
 /**
